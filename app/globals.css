@@ -136,6 +136,10 @@
   label:has(input[type="checkbox"], input[type="radio"]) {
     cursor: pointer;
   }
+  /* Una sola familia de íconos (lucide) con trazo fino y uniforme, estilo editorial. */
+  .lucide {
+    stroke-width: 1.5;
+  }
   /* Foco visible y consistente para teclado en todo el sitio. */
   :focus-visible {
     outline: 2px solid var(--brand);

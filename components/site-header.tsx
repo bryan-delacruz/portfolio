@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Globe, Mail } from "lucide-react";
 import { MobileMenu } from "@/components/mobile-menu";
 import { NavLinks } from "@/components/nav-links";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -29,16 +30,18 @@ export function SiteHeader({ lang, t }: { lang: Locale; t: UI }) {
           <Link
             href={localePath(other)}
             hrefLang={other}
-            className={cn(iconButton, "h-10 min-w-10 rounded-md px-2 font-mono text-xs uppercase text-foreground")}
+            className={cn(iconButton, "h-10 min-w-10 grid-flow-col gap-1.5 rounded-md px-2.5 font-mono text-xs uppercase text-foreground")}
             lang={other}
           >
             {/* WCAG 2.5.3: el nombre accesible empieza con el texto visible ("es"/"en") y suma el idioma completo. */}
+            <Globe className="size-4" aria-hidden />
             {other}
             <span className="sr-only"> · {t.switchLang}</span>
           </Link>
           <ThemeToggle label={t.toggleTheme} />
           {/* CTA siempre visible: reclutadores y clientes llegan al contacto desde cualquier punto. */}
           <a href="#contact" className={cn(buttonPrimary, "ml-1 hidden h-10 rounded-md px-4 text-xs sm:inline-flex")}>
+            <Mail className="size-4" aria-hidden />
             {t.ctaContact}
           </a>
           <MobileMenu t={t} />

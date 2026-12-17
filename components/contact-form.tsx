@@ -42,6 +42,16 @@ export function ContactForm({ t }: { t: UI["contactForm"] }) {
         <input name="email" type="email" defaultValue={state.values?.email} required maxLength={200} autoComplete="email" className={field} />
       </label>
       <label className="grid gap-2 text-sm sm:col-span-2">
+        <span className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">{t.interest}</span>
+        <select name="interest" defaultValue={state.values?.interest ?? ""} className={cn(field, "h-12 bg-background")}>
+          {(Object.keys(t.interestOptions) as (keyof typeof t.interestOptions)[]).map((key) => (
+            <option key={key} value={key === "none" ? "" : key}>
+              {t.interestOptions[key]}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="grid gap-2 text-sm sm:col-span-2">
         <span className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">{t.message}</span>
         <textarea
           name="message"

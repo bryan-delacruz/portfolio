@@ -39,10 +39,6 @@ export function Hero({ lang }: { lang: Locale }) {
                 </span>
               ))}
             </p>
-            <p className="mt-2 font-mono text-xs text-muted-foreground sm:text-sm">
-              <span className="inline-block">{t.stackLine.base}</span>{" "}
-              <span className="inline-block text-foreground">{t.stackLine.ai}</span>
-            </p>
 
             <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
               <a href="#contact" className={cn(buttonPrimary, "group/cta h-12 px-6 text-sm")}>

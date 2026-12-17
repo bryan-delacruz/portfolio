@@ -19,9 +19,20 @@ export function Contact({ lang, index }: { lang: Locale; index: string }) {
           <ContactForm t={t.contactForm} />
         </div>
 
-        {/* Contacto directo: el email en grande como cierre de la página. */}
         <div className="reveal lg:col-span-5 lg:col-start-8">
-          <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">{t.contactAlt}</h3>
+          {/* Modalidades de colaboración: para reclutadores y para clientes de proyecto o consultoría. */}
+          <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">{t.engagement.title}</h3>
+          <ul className="mt-5 divide-y divide-border border-y border-border">
+            {t.engagement.items.map((item) => (
+              <li key={item.title} className="py-4">
+                <p className="font-semibold tracking-tight">{item.title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+              </li>
+            ))}
+          </ul>
+
+          {/* Contacto directo: el email en grande como cierre de la página. */}
+          <h3 className="mt-12 font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">{t.contactAlt}</h3>
           <a
             href={`mailto:${profile.email}`}
             className="group/mail mt-5 inline-flex items-start gap-3 text-2xl font-semibold tracking-tight [overflow-wrap:anywhere] transition-colors hover:text-brand sm:text-3xl lg:text-xl xl:text-2xl"

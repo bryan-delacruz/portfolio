@@ -41,9 +41,10 @@ export default async function OpengraphImage({
           <div style={{ fontSize: 76, fontWeight: 600, lineHeight: 1.05, letterSpacing: -2 }}>
             {profile.name}
           </div>
-          <div style={{ display: "flex", flexWrap: "wrap", marginTop: 18, fontSize: 40, lineHeight: 1.2 }}>
+          {/* Titular en dos líneas fijas: Satori no maneja bien el corte de un texto largo partido en dos spans. */}
+          <div style={{ display: "flex", flexDirection: "column", marginTop: 18, fontSize: 40, lineHeight: 1.2 }}>
             <span>{t.headline.lead}</span>
-            <span style={{ marginLeft: 12, color: brandColors.muted }}>{t.headline.tail}</span>
+            <span style={{ color: brandColors.muted }}>{t.headline.tail}</span>
           </div>
           <div style={{ display: "flex", marginTop: 32, fontSize: 30, color: brandColors.brand, fontFamily: "monospace" }}>
             {t.role}

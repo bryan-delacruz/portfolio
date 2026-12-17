@@ -7,8 +7,8 @@ import { RootBody } from "@/components/root-body";
 import "../globals.css";
 
 const descriptions = {
-  en: `Portfolio of ${profile.name}, ${ui.en.role}. I ship production web apps end to end with React, Next.js, TypeScript, Node.js and AI agents.`,
-  es: `Portafolio de ${profile.name}, ${ui.es.role}. Construyo apps web de producción de punta a punta con React, Next.js, TypeScript, Node.js y agentes de IA.`,
+  en: `Portfolio of ${profile.name}, ${ui.en.role}. I ship production web apps and AI systems end to end with React, Next.js, TypeScript, Node.js, Python, LLMs, RAG and agents.`,
+  es: `Portafolio de ${profile.name}, ${ui.es.role}. Construyo apps web de producción y sistemas de IA de punta a punta con React, Next.js, TypeScript, Node.js, Python, LLMs, RAG y agentes.`,
 };
 
 export function generateStaticParams() {

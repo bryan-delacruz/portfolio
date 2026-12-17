@@ -7,7 +7,7 @@ export const profile = {
   shortName: "Bryan De La Cruz",
   givenName: "Bryan",
   familyName: "De La Cruz Amar",
-  jobTitle: "Software Engineer",
+  jobTitle: "AI Software Engineer",
   location: "Lima, Perú",
   /** Para el JSON-LD (schema.org PostalAddress). */
   address: { locality: "Lima", country: "PE" },
@@ -29,6 +29,13 @@ export const profile = {
     "Web accessibility",
     "Agentic engineering",
     "Spec-Driven Development",
+    "AI Engineering",
+    "Large language models",
+    "Retrieval-augmented generation",
+    "Multi-agent systems",
+    "Model Context Protocol",
+    "LangGraph",
+    "Python",
   ],
   education: {
     degree: {
@@ -48,8 +55,8 @@ export const profile = {
     },
   },
   certifications: {
-    es: "Certificaciones: Claude Code 101, Agent Skills y Subagents (Anthropic) · Advanced React (Meta) · Next.js y SOLID (DevTalles) · Scrum Foundation (CertiProf)",
-    en: "Certifications: Claude Code 101, Agent Skills and Subagents (Anthropic) · Advanced React (Meta) · Next.js and SOLID (DevTalles) · Scrum Foundation (CertiProf)",
+    es: "En curso: AI Engineering (Henry, hasta enero 2027) · Certificaciones: Claude Code 101, Agent Skills y Subagents (Anthropic) · Advanced React (Meta) · Next.js y SOLID (DevTalles) · Scrum Foundation (CertiProf)",
+    en: "In progress: AI Engineering (Henry, through January 2027) · Certifications: Claude Code 101, Agent Skills and Subagents (Anthropic) · Advanced React (Meta) · Next.js and SOLID (DevTalles) · Scrum Foundation (CertiProf)",
   } satisfies Localized,
 };
 
@@ -86,6 +93,10 @@ export const experience: Job[] = [
         en: "Shipped features and maintenance on 27 B2C and B2B storefronts for 20+ brands: Reebok, ASICS, Carter's, Herman Miller, Victoria's Secret Beauty, Bath & Body Works, Coca-Cola and American Eagle.",
       },
       {
+        es: "Trabajo en el rediseño del checkout de Coca-Cola Na Sua Casa (Andina Brasil): checkout nativo de VTEX personalizado con JavaScript y SCSS, implementado desde Figma y liberado por versiones beta en un workspace de QA.",
+        en: "Work on the checkout redesign for Coca-Cola Na Sua Casa (Andina Brazil): a customized native VTEX checkout in JavaScript and SCSS, built from Figma and released as beta versions to a QA workspace.",
+      },
+      {
         es: "Optimizo la PDP de Timex Brasil para Core Web Vitals: imagen LCP priorizada, lazy loading, imágenes responsivas, code splitting con next/dynamic y espacio reservado para evitar CLS.",
         en: "Optimize the Timex Brazil PDP for Core Web Vitals: prioritized LCP image, lazy loading, responsive images, code splitting with next/dynamic and reserved space to prevent CLS.",
       },
@@ -106,8 +117,8 @@ export const experience: Job[] = [
         en: "Delegated by the Tech Lead, I integrate and ship each sprint release: code review, branch consolidation, conflict resolution and production verification.",
       },
       {
-        es: "Desarrollo con agentic engineering y Spec-Driven Development: orquesto agentes de IA de la especificación a los tests y el code review, y reduzco el tiempo de desarrollo en al menos 50%.",
-        en: "Work with agentic engineering and Spec-Driven Development: I orchestrate AI agents from spec to tests and code review, cutting development time by at least 50%.",
+        es: "Desarrollo con agentic engineering: elijo el flujo según el alcance y el riesgo de cada ticket (cambio directo, Organic Driven Development o Spec-Driven Development) y orquesto agentes de IA de la especificación a los tests y el code review, con revisión humana. Reduzco el tiempo de desarrollo en al menos 50%.",
+        en: "Work with agentic engineering: I pick the workflow by each ticket's scope and risk (direct change, Organic Driven Development or Spec-Driven Development) and orchestrate AI agents from spec to tests and code review, with human review. This cuts development time by at least 50%.",
       },
     ],
     stack: ["Next.js", "React", "TypeScript", "GraphQL", "Node.js", "VTEX IO", "FastStore", "Playwright"],
@@ -194,6 +205,18 @@ export type Project = {
 
 export const featuredProjects: Project[] = [
   {
+    name: "Nubbix Desk",
+    image: "/projects/nubbix-desk.webp",
+    tagline: { es: "Mesa de ayuda multi-agente con LLMs", en: "Multi-agent help desk with LLMs" },
+    description: {
+      es: "Un orquestador en LangGraph rutea cada consulta a agentes especialistas de HR, IT y Finance que responden con RAG y gestionan tickets en un servidor MCP propio, con aprobación humana y trazas en Langfuse. 100% de routing en 37 casos de evaluación, frente a 78% de un agente único. Proyecto del programa AI Engineering de Henry.",
+      en: "A LangGraph orchestrator routes each request to HR, IT and Finance specialist agents that answer with RAG and manage tickets through a custom MCP server, with human approval and Langfuse tracing. 100% routing accuracy on 37 eval cases, versus 78% for a single agent. Built in Henry's AI Engineering program.",
+    },
+    stack: ["Python", "LangGraph", "MCP", "RAG", "Langfuse", "Pydantic"],
+    repo: "https://github.com/bryan-delacruz/nubbix-desk",
+    year: 2026,
+  },
+  {
     name: "Rent Platform",
     image: "/projects/rent-platform.webp",
     tagline: { es: "Gestión de alquileres para propietarios", en: "Rental management for landlords" },
@@ -211,10 +234,10 @@ export const featuredProjects: Project[] = [
     image: "/projects/bernie-wallet.webp",
     tagline: { es: "Tus gastos se anotan solos", en: "Your expenses log themselves" },
     description: {
-      es: "Lee los correos de tu banco con acceso de solo lectura a Gmail, reconoce cada consumo y lo organiza por categoría. Sincronización con backoff y circuit breaker, tokens cifrados con AES-256-GCM y Row Level Security en Postgres. PWA instalable y demo con un clic.",
-      en: "Reads your bank's emails through read-only Gmail access, recognizes each purchase and organizes it by category. Sync with backoff and a circuit breaker, AES-256-GCM encrypted tokens and Postgres Row Level Security. Installable PWA and one-click demo.",
+      es: "Lee los correos de tu banco con acceso de solo lectura a Gmail, reconoce cada consumo y lo organiza por categoría. Incluye un servidor MCP remoto para gestionar los gastos desde Claude, con OAuth y PKCE y escritura en dos pasos. Tokens cifrados con AES-256-GCM, Row Level Security en Postgres y demo con un clic.",
+      en: "Reads your bank's emails through read-only Gmail access, recognizes each purchase and organizes it by category. Includes a remote MCP server to manage expenses from Claude, with OAuth and PKCE and two-step writes. AES-256-GCM encrypted tokens, Postgres Row Level Security and a one-click demo.",
     },
-    stack: ["Next.js 16", "React 19", "Supabase", "Gmail API", "Recharts", "shadcn/ui"],
+    stack: ["Next.js 16", "React 19", "Supabase", "Gmail API", "MCP", "Recharts"],
     demo: "https://bernie-wallet.vercel.app",
     year: 2026,
   },
@@ -234,21 +257,6 @@ export const featuredProjects: Project[] = [
     repo: "https://github.com/bryan-delacruz/casorio-club",
     year: 2026,
   },
-  {
-    name: "Cafetería Simulador",
-    image: "/projects/cafeteria-simulator.webp",
-    tagline: {
-      es: "Simulador financiero para abrir un local",
-      en: "Financial simulator for opening a store",
-    },
-    description: {
-      es: "Decide si un local de franquicia se firma o no. Reproduce el Excel de la marca celda por celda y agrega un modo corregido con IGV, impuesto a la renta y recupero de activos al cierre.",
-      en: "Decides whether to sign a franchise location. Replicates the brand's spreadsheet cell by cell and adds a corrected mode with VAT, income tax and asset recovery at closing.",
-    },
-    stack: ["Next.js 16", "TypeScript", "Base UI", "shadcn/ui"],
-    demo: "https://cafeteria-simulator.vercel.app",
-    year: 2026,
-  },
 ];
 
 export type MiniProject = {
@@ -261,6 +269,16 @@ export type MiniProject = {
 };
 
 export const moreProjects: MiniProject[] = [
+  {
+    name: "Nubbix Assist",
+    image: "/projects/nubbix-assist.webp",
+    description: {
+      es: "Asistente RAG que responde con la documentación interna y cita sus fuentes: búsqueda híbrida (BM25 + vectorial), evals de retrieval y generación. Recall@4 de 96.8%.",
+      en: "RAG assistant that answers from internal docs and cites its sources: hybrid search (BM25 + vector) and retrieval and generation evals. 96.8% Recall@4.",
+    },
+    stack: ["Python", "RAG", "Chroma"],
+    repo: "https://github.com/bryan-delacruz/nubbix-assist",
+  },
   {
     name: "Teslo Shop",
     image: "/projects/teslo-shop.webp",
@@ -292,7 +310,7 @@ export const skills: { group: Localized; items: TechName[] }[] = [
   },
   {
     group: { es: "Backend y datos", en: "Backend & data" },
-    items: ["Node.js", "GraphQL", "REST", "PostgreSQL", "Prisma", "Drizzle", "Supabase", "SQL"],
+    items: ["Node.js", "Python", "FastAPI", "GraphQL", "REST", "PostgreSQL", "Prisma", "Drizzle", "Supabase", "SQL"],
   },
   {
     group: { es: "Ecommerce", en: "Ecommerce" },
@@ -304,6 +322,6 @@ export const skills: { group: Localized; items: TechName[] }[] = [
   },
   {
     group: { es: "IA", en: "AI" },
-    items: ["Claude Code", "MCP", "Skills", "Subagents", "Spec-Driven Development"],
+    items: ["LangGraph", "RAG", "MCP", "Claude Code", "Skills", "Subagents", "Spec-Driven Development"],
   },
 ];

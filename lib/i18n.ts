@@ -17,13 +17,13 @@ export type Localized = Record<Locale, string>;
 export const ui = {
   es: {
     nav: { experience: "Experiencia", projects: "Proyectos", skills: "Stack", education: "Educación", contact: "Contacto" },
-    role: "Software Engineer · Full Stack · AI-Native",
+    role: "AI Software Engineer · Full Stack",
     portfolio: "Portafolio",
     available: "Remoto · UTC-5 · Inglés fluido",
     headline: { lead: "Construyo apps web de producción,", tail: "de punta a punta." },
-    stackLine: { base: "React · Next.js · TypeScript · Node.js", ai: "+ agentes de IA · Spec-Driven Development" },
+    stackLine: { base: "React · Next.js · TypeScript · Node.js · Python", ai: "+ LLMs · RAG · agentes · MCP" },
     intro:
-      "Software Engineer full stack con más de 4 años desarrollando software. Construyo aplicaciones web en producción con React, Next.js, TypeScript y Node.js, y trabajo con agentes de IA y Spec-Driven Development desde la especificación hasta la validación. Mi trabajo actual llega a marcas globales en 7 países de LATAM, y en paralelo lanzo productos propios de punta a punta.",
+      "AI Software Engineer full stack con más de 4 años desarrollando software. Construyo aplicaciones web en producción con React, Next.js, TypeScript y Node.js, y sistemas de IA con LLMs, RAG, agentes y MCP. Desarrollo con agentes de IA y Spec-Driven Development, de la especificación a la validación. Mi trabajo actual llega a marcas globales en 7 países de LATAM, y en paralelo lanzo productos propios de punta a punta.",
     ctaProjects: "Ver proyectos",
     ctaContact: "Contactar",
     stats: [
@@ -36,7 +36,7 @@ export const ui = {
     present: "Actualidad",
     projectsTitle: "Proyectos",
     projectsLead:
-      "Productos que diseño, construyo y despliego por mi cuenta. Algunos repos son privados; el demo está abierto.",
+      "Productos y sistemas de IA que diseño, construyo y despliego por mi cuenta. Algunos repos son privados; en esos el demo está abierto.",
     moreProjectsTitle: "Más proyectos",
     demo: "Demo",
     code: "Código",
@@ -48,7 +48,7 @@ export const ui = {
     copyEmail: "Copiar",
     copiedEmail: "¡Copiado!",
     contactLead:
-      "Busco roles de Software Engineer full stack o frontend, en remoto o híbrido. Escríbeme y respondo rápido.",
+      "Busco roles de AI Software Engineer o Software Engineer full stack, en remoto o híbrido. Escríbeme y respondo rápido.",
     contactForm: {
       name: "Nombre",
       email: "Email",
@@ -80,13 +80,13 @@ export const ui = {
   },
   en: {
     nav: { experience: "Experience", projects: "Projects", skills: "Stack", education: "Education", contact: "Contact" },
-    role: "Software Engineer · Full Stack · AI-Native",
+    role: "AI Software Engineer · Full Stack",
     portfolio: "Portfolio",
     available: "Remote · UTC-5 · Fluent English",
     headline: { lead: "I ship production web apps,", tail: "end to end." },
-    stackLine: { base: "React · Next.js · TypeScript · Node.js", ai: "+ AI agents · Spec-Driven Development" },
+    stackLine: { base: "React · Next.js · TypeScript · Node.js · Python", ai: "+ LLMs · RAG · agents · MCP" },
     intro:
-      "Full stack Software Engineer with 4+ years in software development. I build production web applications with React, Next.js, TypeScript and Node.js, working with AI agents and Spec-Driven Development from specification to validation. My current work reaches global brands across 7 LATAM countries, and I launch my own products end to end on the side.",
+      "Full stack AI Software Engineer with 4+ years in software development. I build production web applications with React, Next.js, TypeScript and Node.js, and AI systems with LLMs, RAG, agents and MCP. I work with AI agents and Spec-Driven Development, from specification to validation. My current work reaches global brands across 7 LATAM countries, and I launch my own products end to end on the side.",
     ctaProjects: "See projects",
     ctaContact: "Get in touch",
     stats: [
@@ -99,7 +99,7 @@ export const ui = {
     present: "Present",
     projectsTitle: "Projects",
     projectsLead:
-      "Products I design, build and ship on my own. Some repos are private; the demo is open.",
+      "Products and AI systems I design, build and ship on my own. Some repos are private; for those, the demo is open.",
     moreProjectsTitle: "More projects",
     demo: "Demo",
     code: "Code",
@@ -111,7 +111,7 @@ export const ui = {
     copyEmail: "Copy",
     copiedEmail: "Copied!",
     contactLead:
-      "I'm looking for full stack or frontend Software Engineer roles, remote or hybrid. Send me a message and I'll reply quickly.",
+      "I'm looking for AI Software Engineer or full stack Software Engineer roles, remote or hybrid. Send me a message and I'll reply quickly.",
     contactForm: {
       name: "Name",
       email: "Email",

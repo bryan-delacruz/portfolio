@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { profile } from "@/lib/content";
@@ -11,17 +10,12 @@ export function Hero({ lang }: { lang: Locale }) {
   return (
     <section>
       {/*
-        Banda a sangre completa, siempre con la paleta oscura (clase `dark` local) para que el header de vidrio
-        flote sobre algo con cuerpo, como en un ecommerce editorial. Sube bajo el header con margen negativo.
+        Banda a sangre completa en navy profundo (clase `dark` local, igual en ambos temas) para que el header de
+        vidrio flote sobre algo con cuerpo, al estilo de una consultora. Sube bajo el header con margen negativo.
       */}
-      <div className="dark relative -mt-[68px] overflow-hidden bg-card text-foreground">
-        {/* Halo camel detrás del retrato: le da profundidad al fondo y algo que el vidrio pueda desenfocar. */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-40 top-1/4 size-[46rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklch,var(--brand)_30%,transparent),transparent)] lg:right-[-6rem]"
-        />
+      <div className="dark relative -mt-[68px] overflow-hidden border-b border-border bg-background text-foreground">
         <div className="relative mx-auto grid max-w-6xl gap-10 px-5 pt-32 sm:px-8 sm:pt-36 lg:grid-cols-12 lg:gap-8">
-          <div className="pb-14 lg:col-span-7 lg:pb-24">
+          <div className="pb-16 sm:pb-20 lg:col-span-10 lg:pb-28">
             <p className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 font-mono text-xs text-muted-foreground">
               <span className="relative flex size-2">
                 <span className="absolute inline-flex size-full rounded-full bg-brand opacity-60 motion-safe:animate-ping" />
@@ -70,19 +64,6 @@ export function Hero({ lang }: { lang: Locale }) {
                 </SocialLink>
               </div>
             </div>
-          </div>
-
-          {/* Retrato recortado apoyado en el borde inferior de la banda. */}
-          <div className="relative mx-auto flex w-full max-w-[18rem] items-end self-end sm:max-w-sm lg:col-span-5 lg:max-w-none">
-            <Image
-              src="/bryan.webp"
-              alt={profile.name}
-              width={776}
-              height={896}
-              priority
-              sizes="(min-width: 1024px) 440px, (min-width: 640px) 384px, 288px"
-              className="h-auto w-full"
-            />
           </div>
         </div>
       </div>

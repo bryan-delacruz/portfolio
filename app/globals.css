@@ -45,80 +45,80 @@
 }
 
 /*
- * Paleta "navy y camel": marfil + azul marino tinta, con un acento camel.
- * Pensada para leerse cercana a negocio (consultoría, clientes) y no solo "dev".
+ * Paleta "navy consultora": blanco + azul marino profundo, con un acento azul eléctrico.
+ * Sobria y de confianza, en el registro de una consultora de negocio más que de un perfil solo "dev".
  */
 :root {
   --radius: 0.625rem;
-  /* Camel profundo: ≥4.5:1 sobre el marfil (WCAG AA) en textos chicos. */
-  --brand: #8f6238;
-  --background: #f6f3ee;
-  --foreground: #14213d;
-  --card: #fbf9f5;
-  --card-foreground: #14213d;
-  --popover: #fbf9f5;
-  --popover-foreground: #14213d;
-  --primary: #14213d;
-  --primary-foreground: #f6f3ee;
-  --secondary: #ece7df;
-  --secondary-foreground: #14213d;
-  --muted: #ece7df;
-  --muted-foreground: #565e6d;
-  --accent: #ece7df;
-  --accent-foreground: #14213d;
+  /* Azul eléctrico: 5.7:1 sobre blanco (WCAG AA) en textos chicos y como fondo de botón. */
+  --brand: #2251ff;
+  --background: #ffffff;
+  --foreground: #051c2c;
+  --card: #f4f6f8;
+  --card-foreground: #051c2c;
+  --popover: #ffffff;
+  --popover-foreground: #051c2c;
+  --primary: #051c2c;
+  --primary-foreground: #ffffff;
+  --secondary: #eef1f4;
+  --secondary-foreground: #051c2c;
+  --muted: #eef1f4;
+  --muted-foreground: #4f5b67;
+  --accent: #eef1f4;
+  --accent-foreground: #051c2c;
   --destructive: #b42318;
-  --border: #dcd5c9;
-  --input: #cfc7b9;
-  --ring: #8f6238;
-  --chart-1: #14213d;
-  --chart-2: #8f6238;
-  --chart-3: #565e6d;
-  --chart-4: #c9a27a;
-  --chart-5: #2e4a7a;
-  --sidebar: #fbf9f5;
-  --sidebar-foreground: #14213d;
-  --sidebar-primary: #14213d;
-  --sidebar-primary-foreground: #f6f3ee;
-  --sidebar-accent: #ece7df;
-  --sidebar-accent-foreground: #14213d;
-  --sidebar-border: #dcd5c9;
-  --sidebar-ring: #8f6238;
+  --border: #e1e5ea;
+  --input: #cdd3da;
+  --ring: #2251ff;
+  --chart-1: #051c2c;
+  --chart-2: #2251ff;
+  --chart-3: #4f5b67;
+  --chart-4: #00a9f4;
+  --chart-5: #1f40e6;
+  --sidebar: #f4f6f8;
+  --sidebar-foreground: #051c2c;
+  --sidebar-primary: #051c2c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eef1f4;
+  --sidebar-accent-foreground: #051c2c;
+  --sidebar-border: #e1e5ea;
+  --sidebar-ring: #2251ff;
 }
 
 /* Al cambiar estos colores, actualiza también lib/brand.ts (imagen Open Graph). */
 .dark {
-  --brand: #d2aa7e;
-  --background: #0f1724;
-  --foreground: #f3eee6;
-  --card: #162133;
-  --card-foreground: #f3eee6;
-  --popover: #162133;
-  --popover-foreground: #f3eee6;
-  --primary: #f3eee6;
-  --primary-foreground: #0f1724;
-  --secondary: #1c2940;
-  --secondary-foreground: #f3eee6;
-  --muted: #1c2940;
-  --muted-foreground: #a9b0bd;
-  --accent: #1c2940;
-  --accent-foreground: #f3eee6;
+  --brand: #7d97ff;
+  --background: #051c2c;
+  --foreground: #ffffff;
+  --card: #0a2b42;
+  --card-foreground: #ffffff;
+  --popover: #0a2b42;
+  --popover-foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #051c2c;
+  --secondary: #0f3350;
+  --secondary-foreground: #ffffff;
+  --muted: #0f3350;
+  --muted-foreground: #9fb0bf;
+  --accent: #0f3350;
+  --accent-foreground: #ffffff;
   --destructive: #f0857a;
-  --border: rgb(243 238 230 / 12%);
-  --input: rgb(243 238 230 / 18%);
-  --ring: #d2aa7e;
-  --chart-1: #d2aa7e;
-  --chart-2: #8ea6d6;
-  --chart-3: #a9b0bd;
-  --chart-4: #f3eee6;
-  --chart-5: #5f7fb8;
-  --sidebar: #162133;
-  --sidebar-foreground: #f3eee6;
-  --sidebar-primary: #d2aa7e;
-  --sidebar-primary-foreground: #0f1724;
-  --sidebar-accent: #1c2940;
-  --sidebar-accent-foreground: #f3eee6;
-  --sidebar-border: rgb(243 238 230 / 12%);
-  --sidebar-ring: #d2aa7e;
+  --border: rgb(255 255 255 / 12%);
+  --input: rgb(255 255 255 / 18%);
+  --ring: #7d97ff;
+  --chart-1: #7d97ff;
+  --chart-2: #00a9f4;
+  --chart-3: #9fb0bf;
+  --chart-4: #ffffff;
+  --chart-5: #2251ff;
+  --sidebar: #0a2b42;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #7d97ff;
+  --sidebar-primary-foreground: #051c2c;
+  --sidebar-accent: #0f3350;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 12%);
+  --sidebar-ring: #7d97ff;
 }
 
 @layer base {

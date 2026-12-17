@@ -3,8 +3,8 @@
  * Espejo de los tokens de `.dark` en app/globals.css: si cambias uno, cambia el otro.
  */
 export const brandColors = {
-  background: "#0F1724", // --background
-  foreground: "#F3EEE6", // --foreground
-  muted: "#A9B0BD", // --muted-foreground
-  brand: "#D2AA7E", // --brand
+  background: "#051C2C", // --background
+  foreground: "#FFFFFF", // --foreground
+  muted: "#9FB0BF", // --muted-foreground
+  brand: "#7D97FF", // --brand
 } as const;

@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    // AVIF primero: el retrato con transparencia pesa bastante menos que en WebP (mejor LCP en mobile).
+    // AVIF primero: las capturas de proyectos pesan bastante menos que en WebP.
     formats: ["image/avif", "image/webp"],
   },
   experimental: {

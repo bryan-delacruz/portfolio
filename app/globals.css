@@ -44,76 +44,81 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
+/*
+ * Paleta "navy consultora": blanco + azul marino profundo, con un acento azul eléctrico.
+ * Sobria y de confianza, en el registro de una consultora de negocio más que de un perfil solo "dev".
+ */
 :root {
   --radius: 0.625rem;
-  --brand: oklch(0.55 0.15 155);
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.147 0.004 49.25);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.147 0.004 49.25);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.147 0.004 49.25);
-  --primary: oklch(0.216 0.006 56.043);
-  --primary-foreground: oklch(0.985 0.001 106.423);
-  --secondary: oklch(0.97 0.001 106.424);
-  --secondary-foreground: oklch(0.216 0.006 56.043);
-  --muted: oklch(0.97 0.001 106.424);
-  --muted-foreground: oklch(0.553 0.013 58.071);
-  --accent: oklch(0.97 0.001 106.424);
-  --accent-foreground: oklch(0.216 0.006 56.043);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.923 0.003 48.717);
-  --input: oklch(0.923 0.003 48.717);
-  --ring: oklch(0.709 0.01 56.259);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0.001 106.423);
-  --sidebar-foreground: oklch(0.147 0.004 49.25);
-  --sidebar-primary: oklch(0.216 0.006 56.043);
-  --sidebar-primary-foreground: oklch(0.985 0.001 106.423);
-  --sidebar-accent: oklch(0.97 0.001 106.424);
-  --sidebar-accent-foreground: oklch(0.216 0.006 56.043);
-  --sidebar-border: oklch(0.923 0.003 48.717);
-  --sidebar-ring: oklch(0.709 0.01 56.259);
+  /* Azul eléctrico: 5.7:1 sobre blanco (WCAG AA) en textos chicos y como fondo de botón. */
+  --brand: #2251ff;
+  --background: #ffffff;
+  --foreground: #051c2c;
+  --card: #f4f6f8;
+  --card-foreground: #051c2c;
+  --popover: #ffffff;
+  --popover-foreground: #051c2c;
+  --primary: #051c2c;
+  --primary-foreground: #ffffff;
+  --secondary: #eef1f4;
+  --secondary-foreground: #051c2c;
+  --muted: #eef1f4;
+  --muted-foreground: #4f5b67;
+  --accent: #eef1f4;
+  --accent-foreground: #051c2c;
+  --destructive: #b42318;
+  --border: #e1e5ea;
+  --input: #cdd3da;
+  --ring: #2251ff;
+  --chart-1: #051c2c;
+  --chart-2: #2251ff;
+  --chart-3: #4f5b67;
+  --chart-4: #00a9f4;
+  --chart-5: #1f40e6;
+  --sidebar: #f4f6f8;
+  --sidebar-foreground: #051c2c;
+  --sidebar-primary: #051c2c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eef1f4;
+  --sidebar-accent-foreground: #051c2c;
+  --sidebar-border: #e1e5ea;
+  --sidebar-ring: #2251ff;
 }
 
 /* Al cambiar estos colores, actualiza también lib/brand.ts (imagen Open Graph). */
 .dark {
-  --brand: oklch(0.8 0.17 155);
-  --background: oklch(0.13 0.004 49.25);
-  --foreground: oklch(0.985 0.001 106.423);
-  --card: oklch(0.216 0.006 56.043);
-  --card-foreground: oklch(0.985 0.001 106.423);
-  --popover: oklch(0.216 0.006 56.043);
-  --popover-foreground: oklch(0.985 0.001 106.423);
-  --primary: oklch(0.923 0.003 48.717);
-  --primary-foreground: oklch(0.216 0.006 56.043);
-  --secondary: oklch(0.268 0.007 34.298);
-  --secondary-foreground: oklch(0.985 0.001 106.423);
-  --muted: oklch(0.268 0.007 34.298);
-  --muted-foreground: oklch(0.709 0.01 56.259);
-  --accent: oklch(0.268 0.007 34.298);
-  --accent-foreground: oklch(0.985 0.001 106.423);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.553 0.013 58.071);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.216 0.006 56.043);
-  --sidebar-foreground: oklch(0.985 0.001 106.423);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0.001 106.423);
-  --sidebar-accent: oklch(0.268 0.007 34.298);
-  --sidebar-accent-foreground: oklch(0.985 0.001 106.423);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.553 0.013 58.071);
+  --brand: #7d97ff;
+  --background: #051c2c;
+  --foreground: #ffffff;
+  --card: #0a2b42;
+  --card-foreground: #ffffff;
+  --popover: #0a2b42;
+  --popover-foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #051c2c;
+  --secondary: #0f3350;
+  --secondary-foreground: #ffffff;
+  --muted: #0f3350;
+  --muted-foreground: #9fb0bf;
+  --accent: #0f3350;
+  --accent-foreground: #ffffff;
+  --destructive: #f0857a;
+  --border: rgb(255 255 255 / 12%);
+  --input: rgb(255 255 255 / 18%);
+  --ring: #7d97ff;
+  --chart-1: #7d97ff;
+  --chart-2: #00a9f4;
+  --chart-3: #9fb0bf;
+  --chart-4: #ffffff;
+  --chart-5: #2251ff;
+  --sidebar: #0a2b42;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #7d97ff;
+  --sidebar-primary-foreground: #051c2c;
+  --sidebar-accent: #0f3350;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 12%);
+  --sidebar-ring: #7d97ff;
 }
 
 @layer base {
@@ -123,10 +128,54 @@
   html {
     scroll-behavior: smooth;
   }
+  /* Tailwind v4 deja los botones con cursor por defecto: todo lo accionable muestra la mano. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  select,
+  label:has(input[type="checkbox"], input[type="radio"]) {
+    cursor: pointer;
+  }
+  /* Una sola familia de íconos (lucide) con trazo fino y uniforme, estilo editorial. */
+  .lucide {
+    stroke-width: 1.5;
+  }
+  /* Foco visible y consistente para teclado en todo el sitio. */
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+  }
   body {
     @apply bg-background text-foreground;
   }
   ::selection {
     background: color-mix(in oklch, var(--brand) 35%, transparent);
+  }
+}
+
+/*
+ * Aparición sutil al entrar en pantalla, solo con CSS (scroll-driven animations).
+ * Navegadores sin soporte o con movimiento reducido muestran el contenido tal cual.
+ */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}
+
+/* Movimiento reducido: sin scroll suave ni animaciones decorativas. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

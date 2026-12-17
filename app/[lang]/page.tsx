@@ -28,15 +28,23 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       />
       <SiteHeader lang={lang} t={t} />
 
-      <main className="mx-auto max-w-5xl px-4 sm:px-6">
+      <main>
+        {/* El hero va a sangre completa; el resto de secciones dentro del contenedor. */}
         <Hero lang={lang} />
-        {sections.map((SectionContent, i) => (
-          <SectionContent key={i} lang={lang} index={String(i + 1).padStart(2, "0")} />
-        ))}
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          {sections.map((SectionContent, i) => (
+            <SectionContent key={i} lang={lang} index={String(i + 1).padStart(2, "0")} />
+          ))}
+        </div>
       </main>
 
-      <footer className="mx-auto max-w-5xl border-t border-border px-4 py-8 font-mono text-xs text-muted-foreground sm:px-6">
-        © {new Date().getFullYear()} {profile.name} · {t.footer}
+      <footer className="border-t border-border">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-10 font-mono text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p>
+            © {new Date().getFullYear()} {profile.name}
+          </p>
+          <p>{t.footer}</p>
+        </div>
       </footer>
     </>
   );

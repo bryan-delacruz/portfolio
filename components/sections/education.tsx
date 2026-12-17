@@ -8,30 +8,30 @@ export function Education({ lang, index }: { lang: Locale; index: string }) {
   const { education } = profile;
   return (
     <Section id="education" index={index} title={t.educationTitle}>
-      <div className="grid gap-4 sm:grid-cols-[180px_1fr] sm:gap-8">
-        <p className="font-mono text-xs uppercase tracking-wide text-muted-foreground sm:pt-1">{education.years}</p>
-        <div>
-          <h3 className="text-lg font-medium text-pretty">{education.degree[lang]}</h3>
+      <div className="reveal grid gap-4 lg:grid-cols-12 lg:gap-8">
+        <p className="font-mono text-xs uppercase tracking-wide text-muted-foreground lg:col-span-3 lg:pt-1.5">{education.years}</p>
+        <div className="lg:col-span-9">
+          <h3 className="text-xl font-medium tracking-tight text-pretty sm:text-2xl">{education.degree[lang]}</h3>
           <p className="mt-1 text-muted-foreground">
             {education.school} · {education.location[lang]}
           </p>
 
-          <dl className="mt-6 grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-border bg-border">
+          <dl className="mt-10 grid grid-cols-3 gap-4 sm:gap-8">
             {education.ranking.stats.map((stat) => (
-              <div key={stat.value} className="bg-background p-4 sm:p-5">
+              <div key={stat.value} className="border-t border-foreground/20 pt-4">
                 <dt className="sr-only">{stat.label[lang]}</dt>
                 <dd>
-                  <span className="block text-2xl font-semibold tracking-tight sm:text-3xl">{stat.value}</span>
-                  <span className="mt-1 block text-xs text-muted-foreground sm:text-sm">{stat.label[lang]}</span>
+                  <span className="block text-3xl font-semibold tracking-[-0.04em] sm:text-5xl">{stat.value}</span>
+                  <span className="mt-2 block font-mono text-[11px] uppercase leading-snug tracking-[0.12em] text-muted-foreground">{stat.label[lang]}</span>
                 </dd>
               </div>
             ))}
           </dl>
-          <p className="mt-3 font-mono text-xs">
+          <p className="mt-5 font-mono text-xs">
             <TextLink href={education.ranking.source}>{t.rankingCaption}</TextLink>
           </p>
 
-          <p className="mt-8 font-mono text-xs leading-relaxed text-muted-foreground">{profile.certifications[lang]}</p>
+          <p className="mt-10 max-w-3xl font-mono text-xs leading-relaxed text-muted-foreground">{profile.certifications[lang]}</p>
         </div>
       </div>
     </Section>

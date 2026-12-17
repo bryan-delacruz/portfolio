@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { profile } from "@/lib/content";
 import { ui, type Locale } from "@/lib/i18n";
@@ -5,67 +6,79 @@ import { ui, type Locale } from "@/lib/i18n";
 export function Hero({ lang }: { lang: Locale }) {
   const t = ui[lang];
   return (
-    <section className="pb-20 pt-16 sm:pb-28 sm:pt-24">
+    <section className="pb-24 pt-12 sm:pb-32 sm:pt-16">
       <p className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 font-mono text-xs text-muted-foreground">
         <span className="relative flex size-2">
-          <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-60" />
+          <span className="absolute inline-flex size-full rounded-full bg-brand opacity-60 motion-safe:animate-ping" />
           <span className="relative inline-flex size-2 rounded-full bg-brand" />
         </span>
         {t.available}
       </p>
 
-      <h1 className="mt-6 text-4xl font-semibold tracking-tight text-balance sm:text-6xl">{profile.name}</h1>
-      <p className="mt-4 text-2xl font-medium tracking-tight text-balance sm:text-4xl">
-        {t.headline.lead} <span className="text-muted-foreground">{t.headline.tail}</span>
-      </p>
-      <p className="mt-5 font-mono text-sm text-brand sm:text-base">
-        {t.role.split(" · ").map((part, i) => (
-          <span key={part} className="whitespace-nowrap">
-            {i > 0 && " · "}
-            {part}
-          </span>
-        ))}
-      </p>
-      <p className="mt-2 font-mono text-xs text-muted-foreground sm:text-sm">
-        <span className="inline-block">{t.stackLine.base}</span>{" "}
-        <span className="inline-block text-foreground">{t.stackLine.ai}</span>
-      </p>
-      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground text-pretty">{t.intro}</p>
+      {/* Nombre como titular editorial: escala fluida y tracking cerrado. */}
+      <h1 className="mt-6 text-[clamp(2.75rem,8.5vw,6.25rem)] font-semibold leading-[0.92] tracking-[-0.045em] text-balance">
+        {profile.name}
+      </h1>
 
-      <div className="mt-8 flex flex-wrap items-center gap-3">
-        <a
-          href="#projects"
-          className="inline-flex h-10 items-center rounded-md bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-90"
-        >
-          {t.ctaProjects}
-        </a>
-        <a
-          href="#contact"
-          className="inline-flex h-10 items-center rounded-md border border-border px-4 text-sm font-medium transition-colors hover:bg-accent"
-        >
-          {t.ctaContact}
-        </a>
-        <div className="ml-1 flex items-center gap-1">
-          <SocialLink href={profile.github} label="GitHub">
-            <GithubIcon className="size-4" />
-          </SocialLink>
-          <SocialLink href={profile.linkedin} label="LinkedIn">
-            <LinkedinIcon className="size-4" />
-          </SocialLink>
-        </div>
-      </div>
+      <div className="mt-10 grid gap-14 lg:mt-12 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-7">
+          <p className="text-2xl font-medium tracking-tight text-balance sm:text-[2rem] sm:leading-tight">
+            {t.headline.lead} <span className="text-muted-foreground">{t.headline.tail}</span>
+          </p>
+          <p className="mt-6 font-mono text-sm text-brand sm:text-base">
+            {t.role.split(" · ").map((part, i) => (
+              <span key={part} className="whitespace-nowrap">
+                {i > 0 && " · "}
+                {part}
+              </span>
+            ))}
+          </p>
+          <p className="mt-2 font-mono text-xs text-muted-foreground sm:text-sm">
+            <span className="inline-block">{t.stackLine.base}</span>{" "}
+            <span className="inline-block text-foreground">{t.stackLine.ai}</span>
+          </p>
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground text-pretty sm:text-lg">{t.intro}</p>
 
-      <dl className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-3">
-        {t.stats.map((stat) => (
-          <div key={stat.label} className="bg-background p-5">
-            <dt className="sr-only">{stat.label}</dt>
-            <dd>
-              <span className="block text-3xl font-semibold tracking-tight">{stat.value}</span>
-              <span className="mt-1 block text-sm text-muted-foreground">{stat.label}</span>
-            </dd>
+          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <a
+              href="#contact"
+              className="group/cta inline-flex h-12 items-center gap-2 bg-foreground px-6 text-sm font-medium text-background transition-opacity hover:opacity-85"
+            >
+              {t.ctaContact}
+              <ArrowRight className="size-4 transition-transform duration-300 group-hover/cta:translate-x-0.5 motion-reduce:transition-none" />
+            </a>
+            <a
+              href="#projects"
+              className="text-sm font-medium underline decoration-foreground/30 underline-offset-[6px] transition-colors hover:decoration-brand"
+            >
+              {t.ctaProjects}
+            </a>
+            <div className="flex items-center gap-1">
+              <SocialLink href={profile.github} label="GitHub">
+                <GithubIcon className="size-4" />
+              </SocialLink>
+              <SocialLink href={profile.linkedin} label="LinkedIn">
+                <LinkedinIcon className="size-4" />
+              </SocialLink>
+            </div>
           </div>
-        ))}
-      </dl>
+        </div>
+
+        {/* Cifras como números grandes separados por líneas finas, sin cajas. */}
+        <dl className="grid grid-cols-3 gap-4 self-end lg:col-span-4 lg:col-start-9 lg:grid-cols-1 lg:gap-0">
+          {t.stats.map((stat) => (
+            <div key={stat.label} className="border-t border-foreground/20 pt-4 lg:pb-6 lg:pt-5">
+              <dt className="sr-only">{stat.label}</dt>
+              <dd>
+                <span className="block text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">{stat.value}</span>
+                <span className="mt-2 block font-mono text-[11px] uppercase leading-snug tracking-[0.12em] text-muted-foreground">
+                  {stat.label}
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
   );
 }
@@ -77,7 +90,7 @@ function SocialLink({ href, label, children }: { href: string; label: string; ch
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="grid size-10 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+      className="grid size-11 place-items-center text-muted-foreground transition-colors hover:text-foreground"
     >
       {children}
     </a>

@@ -37,7 +37,7 @@ export function NotFoundRedirect() {
   }, [seconds, home]);
 
   return (
-    <main className="mx-auto flex min-h-svh max-w-5xl flex-col justify-center px-4 sm:px-6">
+    <main className="mx-auto flex min-h-svh max-w-6xl flex-col justify-center px-5 sm:px-8">
       <p className="inline-flex w-fit items-center gap-2 rounded-full border border-border px-3 py-1 font-mono text-xs text-muted-foreground">
         <span className="size-2 rounded-full bg-brand" />
         404
@@ -49,7 +49,7 @@ export function NotFoundRedirect() {
       </p>
       <a
         href={home}
-        className="mt-6 inline-flex h-10 w-fit items-center rounded-md bg-foreground px-4 text-sm font-medium text-background transition-opacity hover:opacity-90"
+        className="mt-6 inline-flex h-12 w-fit items-center bg-foreground px-6 text-sm font-medium text-background transition-opacity hover:opacity-90"
       >
         {t.cta}
       </a>

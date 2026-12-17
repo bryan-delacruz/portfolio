@@ -5,23 +5,31 @@ import { TextLink } from "@/components/ui/text-link";
 import { Thumbnail } from "@/components/ui/thumbnail";
 import { featuredProjects, moreProjects, type Project } from "@/lib/content";
 import { ui, type Locale } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 
 export function Projects({ lang, index }: { lang: Locale; index: string }) {
   const t = ui[lang];
   return (
     <Section id="projects" index={index} title={t.projectsTitle} lead={t.projectsLead}>
-      <div className="grid gap-4 md:grid-cols-2">
-        {featuredProjects.map((project) => (
-          <ProjectCard key={project.name} project={project} lang={lang} />
+      {/* Grid editorial: el primer proyecto ocupa todo el ancho, el resto va en tres columnas. */}
+      <div className="grid gap-x-8 gap-y-20 lg:grid-cols-3">
+        {featuredProjects.map((project, i) => (
+          <ProjectCard
+            key={project.name}
+            project={project}
+            lang={lang}
+            number={`${String(i + 1).padStart(2, "0")} / ${String(featuredProjects.length).padStart(2, "0")}`}
+            featured={i === 0}
+          />
         ))}
       </div>
 
-      <h3 className="mt-16 font-mono text-sm text-muted-foreground">{t.moreProjectsTitle}</h3>
-      <ul className="mt-4 divide-y divide-border border-y border-border">
+      <h3 className="mt-28 font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">{t.moreProjectsTitle}</h3>
+      <ul className="mt-6 divide-y divide-border border-y border-border">
         {moreProjects.map((project) => (
           <li
             key={project.name}
-            className="group flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+            className="reveal group flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
           >
             <div className="flex min-w-0 items-center gap-4">
               <Thumbnail
@@ -29,10 +37,10 @@ export function Projects({ lang, index }: { lang: Locale; index: string }) {
                 alt={`${t.previewAlt} ${project.name}`}
                 href={project.demo}
                 sizes="112px"
-                className="w-24 shrink-0 rounded-md sm:w-28"
+                className="w-24 shrink-0 border border-border sm:w-32"
               />
               <div className="min-w-0">
-                <p className="font-medium">{project.name}</p>
+                <p className="text-lg font-medium tracking-tight">{project.name}</p>
                 <p className="text-sm text-muted-foreground">{project.description[lang]}</p>
               </div>
             </div>
@@ -50,42 +58,45 @@ export function Projects({ lang, index }: { lang: Locale; index: string }) {
   );
 }
 
-function ProjectCard({ project, lang }: { project: Project; lang: Locale }) {
+function ProjectCard({
+  project,
+  lang,
+  number,
+  featured,
+}: {
+  project: Project;
+  lang: Locale;
+  number: string;
+  featured: boolean;
+}) {
   const t = ui[lang];
   return (
-    <article className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card/40 transition-colors hover:border-brand/50">
-      <div className="border-b border-border bg-secondary/40 px-4 pt-4">
-        {/* Marco de ventana de navegador alrededor de la captura del demo */}
-        <div className="overflow-hidden rounded-t-md border border-b-0 border-border bg-background shadow-sm">
-          <div className="flex items-center gap-1.5 border-b border-border px-3 py-2" aria-hidden>
-            <span className="size-2 rounded-full bg-muted-foreground/30" />
-            <span className="size-2 rounded-full bg-muted-foreground/30" />
-            <span className="size-2 rounded-full bg-muted-foreground/30" />
-            {project.demo && (
-              <span className="ml-2 truncate font-mono text-[10px] text-muted-foreground">
-                {new URL(project.demo).host}
-              </span>
-            )}
-          </div>
-          <Thumbnail
-            src={project.image}
-            alt={`${t.previewAlt} ${project.name}`}
-            href={project.demo}
-            sizes="(min-width: 768px) 480px, 100vw"
-          />
-        </div>
-      </div>
-      <div className="flex flex-1 flex-col p-6">
-        <div className="flex items-baseline justify-between gap-4">
-          <h3 className="text-lg font-medium">{project.name}</h3>
-          <span className="font-mono text-xs text-muted-foreground">{project.year}</span>
-        </div>
-        <p className="mt-1 text-sm text-brand">{project.tagline[lang]}</p>
-        <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground text-pretty">
+    <article
+      className={cn(
+        "reveal group flex flex-col",
+        // El destacado pone la captura a 8 columnas y el texto a 4 en pantallas grandes.
+        featured && "lg:col-span-3 lg:grid lg:grid-cols-12 lg:gap-8",
+      )}
+    >
+      <Thumbnail
+        src={project.image}
+        alt={`${t.previewAlt} ${project.name}`}
+        href={project.demo}
+        sizes={featured ? "(min-width: 1024px) 760px, 100vw" : "(min-width: 1024px) 370px, 100vw"}
+        className={cn("border border-border", featured && "lg:col-span-8")}
+      />
+      <div className={cn("flex flex-1 flex-col pt-7", featured && "lg:col-span-4 lg:pt-0")}>
+        <p className="flex items-baseline justify-between gap-4 font-mono text-xs text-muted-foreground">
+          <span>{number}</span>
+          <span>{project.year}</span>
+        </p>
+        <h3 className={cn("mt-4 text-2xl font-semibold tracking-tight", featured && "sm:text-4xl")}>{project.name}</h3>
+        <p className="mt-2 text-sm text-brand">{project.tagline[lang]}</p>
+        <p className="mt-5 flex-1 text-sm leading-relaxed text-muted-foreground text-pretty sm:text-base">
           {project.description[lang]}
         </p>
-        <Tags items={project.stack} className="mt-5" />
-        <div className="mt-6 flex items-center gap-5 font-mono text-xs">
+        <Tags items={project.stack} className="mt-6" />
+        <div className="mt-7 flex items-center gap-6 font-mono text-xs">
           {project.demo && <TextLink href={project.demo}>{t.demo}</TextLink>}
           {project.repo ? (
             <TextLink href={project.repo}>{t.code}</TextLink>

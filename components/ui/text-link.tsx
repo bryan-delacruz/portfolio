@@ -6,7 +6,7 @@ export function TextLink({ href, children }: { href: string; children: React.Rea
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-0.5 text-foreground underline-offset-4 hover:text-brand hover:underline"
+      className="inline-flex min-h-6 items-center gap-0.5 text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:text-brand hover:decoration-brand"
     >
       {children}
       <ArrowUpRight className="size-3" />

@@ -17,7 +17,7 @@ export function CopyEmailButton({ email, label, copiedLabel }: { email: string; 
     <button
       type="button"
       onClick={() => navigator.clipboard.writeText(email).then(() => setCopied(true))}
-      className="inline-flex h-11 items-center gap-2 rounded-md border border-border px-4 text-sm font-medium transition-colors hover:bg-accent"
+      className="inline-flex h-11 items-center gap-2 border border-border px-4 text-sm font-medium transition-colors hover:border-foreground"
       aria-live="polite"
     >
       {copied ? <Check className="size-4 text-brand" /> : <Copy className="size-4" />}

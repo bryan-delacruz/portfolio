@@ -16,7 +16,7 @@ export function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-16 py-24 sm:py-32">
+    <section id={id} className="scroll-mt-20 py-24 sm:py-32">
       <header className="reveal mb-14 grid gap-4 border-t border-foreground/20 pt-6 sm:mb-20 lg:grid-cols-12 lg:gap-8">
         {/* Rótulo decorativo: el título ya lo anuncia el h2. */}
         <p aria-hidden className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground lg:col-span-3 lg:pt-3">

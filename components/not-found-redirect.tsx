@@ -2,6 +2,8 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { defaultLocale, isLocale, localePath, ui, type Locale } from "@/lib/i18n";
+import { buttonPrimary } from "@/components/ui/button-styles";
+import { cn } from "@/lib/utils";
 
 const SECONDS = 5;
 
@@ -49,7 +51,7 @@ export function NotFoundRedirect() {
       </p>
       <a
         href={home}
-        className="mt-6 inline-flex h-12 w-fit items-center bg-foreground px-6 text-sm font-medium text-background transition-opacity hover:opacity-90"
+        className={cn(buttonPrimary, "mt-6 h-12 w-fit px-6 text-sm")}
       >
         {t.cta}
       </a>

@@ -2,15 +2,22 @@ import Link from "next/link";
 import { MobileMenu } from "@/components/mobile-menu";
 import { NavLinks } from "@/components/nav-links";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { buttonPrimary, iconButton } from "@/components/ui/button-styles";
 import { localePath, type Locale, type UI } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 
 export function SiteHeader({ lang, t }: { lang: Locale; t: UI }) {
   const other: Locale = lang === "es" ? "en" : "es";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
-        <Link href={localePath(lang)} className="font-mono text-sm font-semibold tracking-tight">
+    // Barra flotante de vidrio esmerilado: separada de los bordes, translúcida y con desenfoque del contenido de atrás.
+    // Sobre el vidrio todo va en color de texto pleno (no el gris secundario) para mantener 4.5:1 aunque pase sobre una captura oscura.
+    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-lg border border-foreground/10 bg-background/75 pl-4 pr-2 shadow-[0_12px_32px_-16px_rgb(15_23_36/0.35)] backdrop-blur-xl backdrop-saturate-150 sm:pl-5">
+        <Link
+          href={localePath(lang)}
+          className="font-mono text-sm font-semibold tracking-tight transition-opacity hover:opacity-70"
+        >
           bryandelacruz<span className="text-brand">.</span>dev
         </Link>
 
@@ -22,17 +29,16 @@ export function SiteHeader({ lang, t }: { lang: Locale; t: UI }) {
           <Link
             href={localePath(other)}
             hrefLang={other}
-            className="grid h-10 min-w-10 place-items-center px-2 font-mono text-xs uppercase text-muted-foreground transition-colors hover:text-foreground"
-            aria-label={t.switchLang}
+            className={cn(iconButton, "h-10 min-w-10 rounded-md px-2 font-mono text-xs uppercase text-foreground")}
+            lang={other}
           >
+            {/* WCAG 2.5.3: el nombre accesible empieza con el texto visible ("es"/"en") y suma el idioma completo. */}
             {other}
+            <span className="sr-only"> · {t.switchLang}</span>
           </Link>
           <ThemeToggle label={t.toggleTheme} />
           {/* CTA siempre visible: reclutadores y clientes llegan al contacto desde cualquier punto. */}
-          <a
-            href="#contact"
-            className="ml-2 hidden h-9 items-center bg-foreground px-4 text-xs font-medium text-background transition-opacity hover:opacity-85 sm:inline-flex"
-          >
+          <a href="#contact" className={cn(buttonPrimary, "ml-1 hidden h-10 rounded-md px-4 text-xs sm:inline-flex")}>
             {t.ctaContact}
           </a>
           <MobileMenu t={t} />

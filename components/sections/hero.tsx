@@ -2,6 +2,8 @@ import { ArrowRight } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { profile } from "@/lib/content";
 import { ui, type Locale } from "@/lib/i18n";
+import { buttonPrimary, iconButton } from "@/components/ui/button-styles";
+import { cn } from "@/lib/utils";
 
 export function Hero({ lang }: { lang: Locale }) {
   const t = ui[lang];
@@ -42,14 +44,14 @@ export function Hero({ lang }: { lang: Locale }) {
           <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
             <a
               href="#contact"
-              className="group/cta inline-flex h-12 items-center gap-2 bg-foreground px-6 text-sm font-medium text-background transition-opacity hover:opacity-85"
+              className={cn(buttonPrimary, "group/cta h-12 px-6 text-sm")}
             >
               {t.ctaContact}
               <ArrowRight className="size-4 transition-transform duration-300 group-hover/cta:translate-x-0.5 motion-reduce:transition-none" />
             </a>
             <a
               href="#projects"
-              className="text-sm font-medium underline decoration-foreground/30 underline-offset-[6px] transition-colors hover:decoration-brand"
+              className="inline-flex min-h-11 items-center text-sm font-medium underline decoration-foreground/30 underline-offset-[6px] transition-colors hover:text-brand hover:decoration-brand"
             >
               {t.ctaProjects}
             </a>
@@ -90,7 +92,7 @@ function SocialLink({ href, label, children }: { href: string; label: string; ch
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="grid size-11 place-items-center text-muted-foreground transition-colors hover:text-foreground"
+      className={cn(iconButton, "size-11")}
     >
       {children}
     </a>

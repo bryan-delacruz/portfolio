@@ -80,10 +80,10 @@ export function NavLinks({
             href={`#${id}`}
             aria-current={active === id ? "location" : undefined}
             className={cn(
-              "relative py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground",
-              // Línea fina bajo la sección activa.
+              "relative py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-foreground",
+              // Línea fina bajo la sección activa y en hover (sin cambiar el color: el texto mantiene su contraste sobre el vidrio).
               "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300",
-              "aria-[current]:text-foreground aria-[current]:after:scale-x-100 motion-reduce:after:transition-none",
+              "hover:after:scale-x-100 aria-[current]:after:scale-x-100 motion-reduce:after:transition-none",
             )}
           >
             {nav[id]}

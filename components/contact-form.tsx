@@ -4,6 +4,8 @@ import { useActionState, useEffect, useState } from "react";
 import { Check, Loader2, Send } from "lucide-react";
 import { getFormToken, sendContact, type ContactState } from "@/app/[lang]/actions";
 import type { UI } from "@/lib/i18n";
+import { buttonPrimary } from "@/components/ui/button-styles";
+import { cn } from "@/lib/utils";
 
 const field =
   "w-full border border-border bg-transparent px-3 py-2.5 text-base outline-none transition-colors placeholder:text-muted-foreground/70 hover:border-foreground/40 focus-visible:border-brand focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand";
@@ -61,7 +63,7 @@ export function ContactForm({ t }: { t: UI["contactForm"] }) {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex h-12 items-center gap-2 bg-foreground px-6 text-sm font-medium text-background transition-opacity hover:opacity-90 disabled:opacity-60"
+          className={cn(buttonPrimary, "h-12 px-6 text-sm")}
         >
           {pending ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
           {pending ? t.sending : t.submit}

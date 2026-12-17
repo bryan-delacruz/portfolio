@@ -5,9 +5,10 @@ import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { Section } from "@/components/ui/section";
 import { profile } from "@/lib/content";
 import { ui, type Locale } from "@/lib/i18n";
+import { buttonOutline } from "@/components/ui/button-styles";
+import { cn } from "@/lib/utils";
 
-const outlineButton =
-  "inline-flex h-11 items-center gap-2 border border-border px-4 text-sm font-medium transition-colors hover:border-foreground";
+const outlineButton = cn(buttonOutline, "h-11 px-4 text-sm");
 
 export function Contact({ lang, index }: { lang: Locale; index: string }) {
   const t = ui[lang];

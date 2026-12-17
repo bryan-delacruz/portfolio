@@ -3,6 +3,8 @@
 import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
+import { iconButton } from "@/components/ui/button-styles";
+import { cn } from "@/lib/utils";
 
 export function ThemeToggle({ label }: { label: string }) {
   const { resolvedTheme, setTheme } = useTheme();
@@ -17,7 +19,7 @@ export function ThemeToggle({ label }: { label: string }) {
     <button
       type="button"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="grid size-10 place-items-center text-muted-foreground transition-colors hover:text-foreground"
+      className={cn(iconButton, "size-10 rounded-md text-foreground")}
       aria-label={label}
     >
       {mounted && resolvedTheme === "light" ? <Moon className="size-4" /> : <Sun className="size-4" />}

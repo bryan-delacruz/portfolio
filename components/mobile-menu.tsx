@@ -4,6 +4,8 @@ import { useRef } from "react";
 import { Menu, X } from "lucide-react";
 import { NavLinks } from "@/components/nav-links";
 import type { UI } from "@/lib/i18n";
+import { buttonPrimary, iconButton } from "@/components/ui/button-styles";
+import { cn } from "@/lib/utils";
 
 /**
  * Menú de pantalla completa para mobile. Usa <dialog> modal: el navegador atrapa el foco,
@@ -25,7 +27,7 @@ export function MobileMenu({ t }: { t: UI }) {
         onClick={open}
         aria-label={t.menu.open}
         aria-haspopup="dialog"
-        className="grid size-10 place-items-center text-foreground lg:hidden"
+        className={cn(iconButton, "size-10 rounded-md text-foreground lg:hidden")}
       >
         <Menu className="size-5" />
       </button>
@@ -36,11 +38,11 @@ export function MobileMenu({ t }: { t: UI }) {
         onClose={() => {
           document.documentElement.style.overflow = "";
         }}
-        className="m-0 h-dvh max-h-none w-full max-w-none bg-background p-0 text-foreground backdrop:bg-background lg:hidden"
+        className="m-0 h-dvh max-h-none w-full max-w-none bg-background/80 p-0 text-foreground backdrop-blur-2xl backdrop-saturate-150 backdrop:bg-transparent lg:hidden"
       >
         <div className="flex h-full flex-col px-5">
-          <div className="flex h-16 items-center justify-end">
-            <button type="button" onClick={close} aria-label={t.menu.close} className="grid size-10 place-items-center">
+          <div className="flex h-[68px] items-end justify-end pb-1">
+            <button type="button" onClick={close} aria-label={t.menu.close} className={cn(iconButton, "size-10 rounded-md text-foreground")}>
               <X className="size-5" />
             </button>
           </div>
@@ -50,7 +52,7 @@ export function MobileMenu({ t }: { t: UI }) {
           <a
             href="#contact"
             onClick={close}
-            className="mt-auto mb-8 inline-flex h-12 items-center justify-center bg-foreground text-sm font-medium text-background"
+            className={cn(buttonPrimary, "mb-8 mt-auto h-12 text-sm")}
           >
             {t.ctaContact}
           </a>

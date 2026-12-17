@@ -28,11 +28,14 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       />
       <SiteHeader lang={lang} t={t} />
 
-      <main className="mx-auto max-w-6xl px-5 sm:px-8">
+      <main>
+        {/* El hero va a sangre completa; el resto de secciones dentro del contenedor. */}
         <Hero lang={lang} />
-        {sections.map((SectionContent, i) => (
-          <SectionContent key={i} lang={lang} index={String(i + 1).padStart(2, "0")} />
-        ))}
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          {sections.map((SectionContent, i) => (
+            <SectionContent key={i} lang={lang} index={String(i + 1).padStart(2, "0")} />
+          ))}
+        </div>
       </main>
 
       <footer className="border-t border-border">

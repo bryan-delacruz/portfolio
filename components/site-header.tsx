@@ -14,7 +14,7 @@ export function SiteHeader({ lang, t }: { lang: Locale; t: UI }) {
     // Barra flotante de vidrio esmerilado: separada de los bordes, translúcida y con desenfoque del contenido de atrás.
     // Sobre el vidrio todo va en color de texto pleno (no el gris secundario) para mantener 4.5:1 aunque pase sobre una captura oscura.
     <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-lg border border-foreground/10 bg-background/75 pl-4 pr-2 shadow-[0_12px_32px_-16px_rgb(15_23_36/0.35)] backdrop-blur-xl backdrop-saturate-150 sm:pl-5">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-lg border border-foreground/10 bg-background/85 pl-4 pr-2 shadow-[0_12px_32px_-16px_rgb(15_23_36/0.35)] backdrop-blur-xl backdrop-saturate-150 sm:pl-5">
         <Link
           href={localePath(lang)}
           className="font-mono text-sm font-semibold tracking-tight transition-opacity hover:opacity-70"

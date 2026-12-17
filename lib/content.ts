@@ -117,8 +117,8 @@ export const experience: Job[] = [
         en: "Delegated by the Tech Lead, I integrate and ship each sprint release: code review, branch consolidation, conflict resolution and production verification.",
       },
       {
-        es: "Desarrollo con agentic engineering: elijo el flujo según el alcance y el riesgo de cada ticket (cambio directo, Organic Driven Development o Spec-Driven Development) y orquesto agentes de IA de la especificación a los tests y el code review, con revisión humana. Reduzco el tiempo de desarrollo en al menos 50%.",
-        en: "Work with agentic engineering: I pick the workflow by each ticket's scope and risk (direct change, Organic Driven Development or Spec-Driven Development) and orchestrate AI agents from spec to tests and code review, with human review. This cuts development time by at least 50%.",
+        es: "Desarrollo con agentic engineering: adapto el flujo de trabajo al alcance y el riesgo de cada ticket y orquesto agentes de IA de la especificación a los tests y el code review, con revisión humana. Reduzco el tiempo de desarrollo en al menos 50%.",
+        en: "Work with agentic engineering: I adapt the workflow to each ticket's scope and risk and orchestrate AI agents from spec to tests and code review, with human review. This cuts development time by at least 50%.",
       },
     ],
     stack: ["Next.js", "React", "TypeScript", "GraphQL", "Node.js", "VTEX IO", "FastStore", "Playwright"],

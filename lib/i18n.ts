@@ -17,6 +17,7 @@ export type Localized = Record<Locale, string>;
 export const ui = {
   es: {
     nav: { experience: "Experiencia", projects: "Proyectos", skills: "Stack", education: "Educación", contact: "Contacto" },
+    menu: { open: "Abrir menú", close: "Cerrar menú", label: "Navegación principal" },
     role: "AI Software Engineer · Full Stack",
     portfolio: "Portafolio",
     available: "Remoto · UTC-5 · Inglés fluido",
@@ -80,6 +81,7 @@ export const ui = {
   },
   en: {
     nav: { experience: "Experience", projects: "Projects", skills: "Stack", education: "Education", contact: "Contact" },
+    menu: { open: "Open menu", close: "Close menu", label: "Main navigation" },
     role: "AI Software Engineer · Full Stack",
     portfolio: "Portfolio",
     available: "Remote · UTC-5 · Fluent English",

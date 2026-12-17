@@ -17,7 +17,7 @@ export function ThemeToggle({ label }: { label: string }) {
     <button
       type="button"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="grid size-8 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+      className="grid size-10 place-items-center text-muted-foreground transition-colors hover:text-foreground"
       aria-label={label}
     >
       {mounted && resolvedTheme === "light" ? <Moon className="size-4" /> : <Sun className="size-4" />}

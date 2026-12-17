@@ -46,7 +46,8 @@
 
 :root {
   --radius: 0.625rem;
-  --brand: oklch(0.55 0.15 155);
+  /* Verde algo más oscuro que el del tema oscuro: ≥4.5:1 sobre blanco (WCAG AA) en textos chicos. */
+  --brand: oklch(0.5 0.14 155);
   --background: oklch(1 0 0);
   --foreground: oklch(0.147 0.004 49.25);
   --card: oklch(1 0 0);
@@ -123,10 +124,42 @@
   html {
     scroll-behavior: smooth;
   }
+  /* Foco visible y consistente para teclado en todo el sitio. */
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+  }
   body {
     @apply bg-background text-foreground;
   }
   ::selection {
     background: color-mix(in oklch, var(--brand) 35%, transparent);
+  }
+}
+
+/*
+ * Aparición sutil al entrar en pantalla, solo con CSS (scroll-driven animations).
+ * Navegadores sin soporte o con movimiento reducido muestran el contenido tal cual.
+ */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}
+
+/* Movimiento reducido: sin scroll suave ni animaciones decorativas. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

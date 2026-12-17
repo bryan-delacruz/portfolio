@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export function RootBody({ children }: { children: React.ReactNode }) {
   return (
     <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}>
-      <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
+      <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
         {children}
       </ThemeProvider>
     </body>

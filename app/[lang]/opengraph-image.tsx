@@ -5,7 +5,7 @@ import { defaultLocale, isLocale, ui } from "@/lib/i18n";
 import { SITE_HOST } from "@/lib/site";
 
 // Imagen que representa el portafolio al compartir el link (LinkedIn, WhatsApp, etc.).
-// Sigue la portada de LinkedIn: fondo liso, un solo acento verde y la parte de IA destacada.
+// Fondo liso navy, un solo acento camel y la parte de IA destacada.
 export const alt = `${profile.name} — ${ui.en.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";

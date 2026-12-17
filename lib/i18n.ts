@@ -23,7 +23,7 @@ export const ui = {
     headline: { lead: "Construyo apps web de producción,", tail: "de punta a punta." },
     stackLine: { base: "React · Next.js · TypeScript · Node.js · Python", ai: "+ LLMs · RAG · agentes · MCP" },
     intro:
-      "AI Software Engineer full stack con más de 4 años desarrollando software. Construyo aplicaciones web en producción con React, Next.js, TypeScript y Node.js, y sistemas de IA con LLMs, RAG, agentes y MCP. Desarrollo con agentes de IA y Spec-Driven Development, de la especificación a la validación. Mi trabajo actual llega a marcas globales en 7 países de LATAM, y en paralelo lanzo productos propios de punta a punta.",
+      "AI Software Engineer full stack con más de 4 años desarrollando software. Construyo aplicaciones web en producción con React, Next.js, TypeScript y Node.js, y sistemas de IA con LLMs, RAG, agentes y MCP. Desarrollo con agentic engineering, orquestando agentes de IA de la especificación a la validación. Mi trabajo actual llega a marcas globales en 7 países de LATAM, y en paralelo lanzo productos propios de punta a punta.",
     ctaProjects: "Ver proyectos",
     ctaContact: "Contactar",
     stats: [
@@ -86,7 +86,7 @@ export const ui = {
     headline: { lead: "I ship production web apps,", tail: "end to end." },
     stackLine: { base: "React · Next.js · TypeScript · Node.js · Python", ai: "+ LLMs · RAG · agents · MCP" },
     intro:
-      "Full stack AI Software Engineer with 4+ years in software development. I build production web applications with React, Next.js, TypeScript and Node.js, and AI systems with LLMs, RAG, agents and MCP. I work with AI agents and Spec-Driven Development, from specification to validation. My current work reaches global brands across 7 LATAM countries, and I launch my own products end to end on the side.",
+      "Full stack AI Software Engineer with 4+ years in software development. I build production web applications with React, Next.js, TypeScript and Node.js, and AI systems with LLMs, RAG, agents and MCP. I build with agentic engineering, orchestrating AI agents from specification to validation. My current work reaches global brands across 7 LATAM countries, and I launch my own products end to end on the side.",
     ctaProjects: "See projects",
     ctaContact: "Get in touch",
     stats: [

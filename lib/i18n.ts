@@ -49,7 +49,7 @@ export const ui = {
     copyEmail: "Copiar",
     copiedEmail: "¡Copiado!",
     contactLead:
-      "Disponible para un puesto full time (remoto o híbrido), proyectos por contrato y consultoría en desarrollo web e IA. ¿Prefieres conversar primero? Escríbeme y agendamos 20 minutos.",
+      "Disponible para un puesto full time 100% remoto, proyectos por contrato y consultoría en desarrollo web e IA. ¿Prefieres conversar primero? Escríbeme y agendamos 20 minutos.",
     engagement: {
       title: "Cómo podemos trabajar",
       items: [
@@ -129,7 +129,7 @@ export const ui = {
     copyEmail: "Copy",
     copiedEmail: "Copied!",
     contactLead:
-      "Open to full-time roles (remote or hybrid), contract projects and consulting on web and AI. Rather talk first? Write me and we'll book 20 minutes.",
+      "Open to 100% remote full-time roles, contract projects and consulting on web and AI. Rather talk first? Write me and we'll book 20 minutes.",
     engagement: {
       title: "Ways to work together",
       items: [

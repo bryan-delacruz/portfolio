@@ -113,6 +113,10 @@ export const experience: Job[] = [
         en: "Built Mondo Sound from scratch for Argentina, Chile and Mexico, owning most of the technical work and adapting the architecture to each market.",
       },
       {
+        es: "Desarrollé features y fixes en Coppel Argentina (storefront React casi 100% custom) y escribí sus pruebas E2E de PLP con Playwright en desktop y mobile.",
+        en: "Shipped features and fixes on Coppel Argentina (nearly 100% custom React storefront) and authored Playwright E2E regression tests for PLP flows across desktop and mobile.",
+      },
+      {
         es: "Por delegación del Tech Lead, integro y libero el release de cada sprint: code review, consolidación de ramas, resolución de conflictos y verificación en producción.",
         en: "Delegated by the Tech Lead, I integrate and ship each sprint release: code review, branch consolidation, conflict resolution and production verification.",
       },
@@ -209,8 +213,8 @@ export const featuredProjects: Project[] = [
     image: "/projects/nubbix-desk.webp",
     tagline: { es: "Mesa de ayuda multi-agente con LLMs", en: "Multi-agent help desk with LLMs" },
     description: {
-      es: "Un orquestador en LangGraph rutea cada consulta a agentes especialistas de HR, IT y Finance que responden con RAG y gestionan tickets en un servidor MCP propio, con aprobación humana y trazas en Langfuse. 100% de routing en 37 casos de evaluación, frente a 78% de un agente único. Proyecto del programa AI Engineering de Henry.",
-      en: "A LangGraph orchestrator routes each request to HR, IT and Finance specialist agents that answer with RAG and manage tickets through a custom MCP server, with human approval and Langfuse tracing. 100% routing accuracy on 37 eval cases, versus 78% for a single agent. Built in Henry's AI Engineering program.",
+      es: "Un orquestador en LangGraph rutea cada consulta a agentes especialistas de HR, IT y Finance que responden con RAG y gestionan tickets en un servidor MCP propio, con aprobación humana, guardrails (30/30 ataques mitigados) y trazas en Langfuse. 100% de routing en 37 casos de evaluación (frente a 78.4% de un agente único) y 103 tests. Proyecto del programa AI Engineering de Henry.",
+      en: "A LangGraph orchestrator routes each request to HR, IT and Finance specialist agents that answer with RAG and manage tickets through a custom MCP server, with human approval, guardrails (30/30 attacks mitigated) and Langfuse tracing. 100% routing accuracy on 37 eval cases (versus 78.4% for a single agent) and 103 tests. Built in Henry's AI Engineering program.",
     },
     stack: ["Python", "LangGraph", "MCP", "RAG", "Langfuse", "Pydantic"],
     repo: "https://github.com/bryan-delacruz/nubbix-desk",
@@ -234,8 +238,8 @@ export const featuredProjects: Project[] = [
     image: "/projects/bernie-wallet.webp",
     tagline: { es: "Tus gastos se anotan solos", en: "Your expenses log themselves" },
     description: {
-      es: "Lee los correos de tu banco con acceso de solo lectura a Gmail, reconoce cada consumo y lo organiza por categoría. Incluye un servidor MCP remoto para gestionar los gastos desde Claude, con OAuth y PKCE y escritura en dos pasos. Tokens cifrados con AES-256-GCM, Row Level Security en Postgres y demo con un clic.",
-      en: "Reads your bank's emails through read-only Gmail access, recognizes each purchase and organizes it by category. Includes a remote MCP server to manage expenses from Claude, with OAuth and PKCE and two-step writes. AES-256-GCM encrypted tokens, Postgres Row Level Security and a one-click demo.",
+      es: "Lee los correos de tu banco con acceso de solo lectura a Gmail, reconoce cada consumo y lo organiza por categoría. Incluye un servidor MCP remoto de 50 herramientas para gestionar los gastos desde Claude, con OAuth y PKCE y escritura en dos pasos. Tokens cifrados con AES-256-GCM, Row Level Security en Postgres y demo con un clic.",
+      en: "Reads your bank's emails through read-only Gmail access, recognizes each purchase and organizes it by category. Includes a 50-tool remote MCP server to manage expenses from Claude, with OAuth and PKCE and two-step writes. AES-256-GCM encrypted tokens, Postgres Row Level Security and a one-click demo.",
     },
     stack: ["Next.js 16", "React 19", "Supabase", "Gmail API", "MCP", "Recharts"],
     demo: "https://bernie-wallet.vercel.app",
@@ -273,33 +277,11 @@ export const moreProjects: MiniProject[] = [
     name: "Nubbix Assist",
     image: "/projects/nubbix-assist.webp",
     description: {
-      es: "Asistente RAG que responde con la documentación interna y cita sus fuentes: búsqueda híbrida (BM25 + vectorial), evals de retrieval y generación. Recall@4 de 96.8%.",
-      en: "RAG assistant that answers from internal docs and cites its sources: hybrid search (BM25 + vector) and retrieval and generation evals. 96.8% Recall@4.",
+      es: "Asistente RAG que responde con la documentación interna y cita sus fuentes: búsqueda híbrida (BM25 + vectorial), evals de retrieval y generación. Recall@4 de 96.8% y groundedness de 98.9%.",
+      en: "RAG assistant that answers from internal docs and cites its sources: hybrid search (BM25 + vector) and retrieval and generation evals. 96.8% Recall@4 and 98.9% groundedness.",
     },
     stack: ["Python", "RAG", "Chroma"],
     repo: "https://github.com/bryan-delacruz/nubbix-assist",
-  },
-  {
-    name: "Teslo Shop",
-    image: "/projects/teslo-shop.webp",
-    description: {
-      es: "Ecommerce full stack (curso de DevTalles): catálogo con filtros, carrito, checkout con PayPal y panel de administración.",
-      en: "Full stack ecommerce (DevTalles course): filtered catalog, cart, PayPal checkout and admin panel.",
-    },
-    stack: ["Next.js", "Prisma", "PostgreSQL", "PayPal"],
-    demo: "https://teslo-shop-bdlc.vercel.app/",
-    repo: "https://github.com/bryan-delacruz/next-teslo-shop",
-  },
-  {
-    name: "Spotify Clone",
-    image: "/projects/spotify-clone.webp",
-    description: {
-      es: "Streaming de música con reproductor propio, favoritos, subida de canciones y suscripción Premium con Stripe.",
-      en: "Music streaming with a custom player, liked songs, uploads and a Stripe Premium subscription.",
-    },
-    stack: ["Next.js", "Supabase", "Stripe"],
-    demo: "https://spotify-app-bdlc.vercel.app/",
-    repo: "https://github.com/bryan-delacruz/next-spotify-app",
   },
 ];
 

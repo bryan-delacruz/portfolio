@@ -18,8 +18,8 @@ export function Thumbnail({
   sizes: string;
   className?: string;
 }) {
-  const image = (
-    <div className={cn("relative aspect-[16/10] overflow-hidden bg-muted", className)}>
+  const frame = (extraClass?: string) => (
+    <div className={cn("relative aspect-[16/10] overflow-hidden bg-muted", extraClass)}>
       <Image
         src={src}
         alt={alt}
@@ -29,10 +29,17 @@ export function Thumbnail({
       />
     </div>
   );
-  if (!href) return image;
+  if (!href) return frame(className);
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden className="block">
-      {image}
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      tabIndex={-1}
+      aria-hidden
+      className={cn("block", className)}
+    >
+      {frame()}
     </a>
   );
 }

@@ -1,10 +1,12 @@
-# Portfolio | Bryan De La Cruz Amar · Software Engineer
+# Portfolio | Bryan De La Cruz Amar · AI Software Engineer
 
+[![CI](https://github.com/bryan-delacruz/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/bryan-delacruz/portfolio/actions/workflows/ci.yml)
 ![Next.js](https://img.shields.io/badge/next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/typescript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/react-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![TailwindCSS](https://img.shields.io/badge/tailwindcss-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
 ![Vercel](https://img.shields.io/badge/vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+![License: MIT](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)
 
 **Live:** [bryandelacruz.dev](https://bryandelacruz.dev)
 

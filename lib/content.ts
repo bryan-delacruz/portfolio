@@ -213,15 +213,15 @@ export const featuredProjects: Project[] = [
     image: "/projects/nubbix-desk.webp",
     tagline: { es: "Mesa de ayuda multi-agente con LLMs", en: "Multi-agent help desk with LLMs" },
     description: {
-      es: "Un orquestador en LangGraph rutea cada consulta a agentes especialistas de HR, IT y Finance que responden con RAG y gestionan tickets en un servidor MCP propio, con aprobación humana, guardrails (30/30 ataques mitigados) y trazas en Langfuse. 100% de routing en 37 casos de evaluación (frente a 78.4% de un agente único) y 103 tests. Proyecto del programa AI Engineering de Henry.",
-      en: "A LangGraph orchestrator routes each request to HR, IT and Finance specialist agents that answer with RAG and manage tickets through a custom MCP server, with human approval, guardrails (30/30 attacks mitigated) and Langfuse tracing. 100% routing accuracy on 37 eval cases (versus 78.4% for a single agent) and 103 tests. Built in Henry's AI Engineering program.",
+      es: "Un orquestador en LangGraph rutea cada consulta a agentes especialistas de HR, IT y Finance que responden con RAG y gestionan tickets en un servidor MCP propio, con aprobación humana, guardrails (30/30 ataques mitigados) y trazas en Langfuse. 100% de routing en 37 casos de evaluación (frente a 78.4% de un agente único) y 107 tests offline.",
+      en: "A LangGraph orchestrator routes each request to HR, IT and Finance specialist agents that answer with RAG and manage tickets through a custom MCP server, with human approval, guardrails (30/30 attacks mitigated) and Langfuse tracing. 100% routing accuracy on 37 eval cases (versus 78.4% for a single agent) and 107 offline tests.",
     },
     stack: ["Python", "LangGraph", "MCP", "RAG", "Langfuse", "Pydantic"],
     repo: "https://github.com/bryan-delacruz/nubbix-desk",
     year: 2026,
   },
   {
-    name: "Rent Platform",
+    name: "Rentea",
     image: "/projects/rent-platform.webp",
     tagline: { es: "Gestión de alquileres para propietarios", en: "Rental management for landlords" },
     description: {
@@ -229,7 +229,7 @@ export const featuredProjects: Project[] = [
       en: "Leases, automatic monthly charges, partial payments, PDF receipts and WhatsApp reminders, in English and Spanish. Clerk sign-in with data isolated per landlord, 55 unit tests and 13 Playwright E2E tests in CI. One-click demo.",
     },
     stack: ["Next.js 16", "TypeScript", "Clerk", "Prisma", "Neon Postgres", "Zod", "Playwright", "Vitest"],
-    demo: "https://rent-platform-bdlc.vercel.app",
+    demo: "https://rentea-saas.vercel.app",
     repo: "https://github.com/bryan-delacruz/rentea",
     year: 2026,
   },

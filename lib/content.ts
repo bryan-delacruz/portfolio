@@ -194,6 +194,13 @@ export const experience: Job[] = [
   },
 ];
 
+export type ProjectCaseStudy = {
+  problem: Localized;
+  architecture: Localized[];
+  metrics: { value: string; label: Localized }[];
+  tradeoffs: Localized[];
+};
+
 export type Project = {
   name: string;
   tagline: Localized;
@@ -205,6 +212,7 @@ export type Project = {
   /** Sin repo = código privado */
   repo?: string;
   year: number;
+  caseStudy: ProjectCaseStudy;
 };
 
 export const featuredProjects: Project[] = [
@@ -219,10 +227,45 @@ export const featuredProjects: Project[] = [
     stack: ["Python", "LangGraph", "MCP", "RAG", "Langfuse", "Pydantic"],
     repo: "https://github.com/bryan-delacruz/nubbix-desk",
     year: 2026,
+    caseStudy: {
+      problem: {
+        es: "Un agente único con acceso a todas las políticas y herramientas confundía dominios (por ejemplo, buscaba sueldos en HR en vez de Finance) y ejecutaba acciones sensibles sin confirmación humana.",
+        en: "A single agent with access to all company docs and tools misrouted domains (e.g. searching HR instead of Finance for payroll) and executed ticket writes without human approval.",
+      },
+      architecture: [
+        {
+          es: "Orquestador LangGraph con salida estructurada (Pydantic) y fan-out paralelo mediante Send para consultas que cruzan dominios, unido de forma determinística en merge.",
+          en: "LangGraph orchestrator with Pydantic structured routing and parallel Send fan-out for cross-domain requests, joined deterministically in a merge node.",
+        },
+        {
+          es: "Servidor MCP propio (mcp 2.x) lanzado como subproceso stdio aislado sin API keys, con SQL parametrizado, control de ownership sin fuga de existencia e identidad inyectada por código.",
+          en: "Custom MCP server (mcp 2.x) launched as an isolated stdio subprocess without API keys, featuring parameterized SQL, zero-leak ownership checks, and code-enforced user identity.",
+        },
+        {
+          es: "Aprobación human-in-the-loop fail-closed con interrupt() antes de cualquier creación de ticket, reglas de corte (pasos, USD, tiempo, loops) y trazas anonimizadas en Langfuse.",
+          en: "Fail-closed human-in-the-loop approval via interrupt() before any ticket creation, hard stopping rules (steps, USD budget, timeout, repeated calls), and PII-masked Langfuse traces.",
+        },
+      ],
+      metrics: [
+        { value: "100%", label: { es: "routing y éxito (37 evals)", en: "routing & success (37 evals)" } },
+        { value: "107", label: { es: "tests offline en CI (82% cov)", en: "offline CI tests (82% cov)" } },
+        { value: "$0.00029", label: { es: "costo promedio por consulta", en: "avg. cost per query" } },
+      ],
+      tradeoffs: [
+        {
+          es: "El grafo cuesta ~1.7x más que un agente único ($0.00029 vs. $0.00017), pero sube +24 puntos de éxito y garantiza trazabilidad y aprobación auditable.",
+          en: "The graph costs ~1.7x more than a single agent ($0.00029 vs. $0.00017), in exchange for +24 percentage points in end-to-end success and auditable approval boundaries.",
+        },
+        {
+          es: "Usa InMemorySaver para sesiones CLI/eval; en producción con aprobaciones largas se reemplazaría por un checkpointer persistente en Postgres.",
+          en: "Uses InMemorySaver for CLI and eval sessions; multi-hour production HITL approvals would swap in a persistent Postgres checkpointer.",
+        },
+      ],
+    },
   },
   {
     name: "Rentea",
-    image: "/projects/rent-platform.webp",
+    image: "/projects/rentea.webp",
     tagline: { es: "Gestión de alquileres para propietarios", en: "Rental management for landlords" },
     description: {
       es: "Contratos, cobros mensuales automáticos, pagos parciales, recibos PDF y recordatorios por WhatsApp, en español e inglés. Login con Clerk con datos aislados por propietario, 55 tests unitarios y 13 E2E con Playwright en CI. Demo con un clic.",
@@ -232,6 +275,37 @@ export const featuredProjects: Project[] = [
     demo: "https://rentea-saas.vercel.app",
     repo: "https://github.com/bryan-delacruz/rentea",
     year: 2026,
+    caseStudy: {
+      problem: {
+        es: "Los propietarios que administran cuartos y locales en soles y dólares llevan cobros, pagos parciales y vencimientos en hojas de cálculo propensas a errores y cobros duplicados.",
+        en: "Landlords managing rooms and commercial units in PEN and USD track monthly charges, partial payments, and overdue balances in error-prone spreadsheets.",
+      },
+      architecture: [
+        {
+          es: "Clean Architecture en capas: dominio puro de facturación en céntimos enteros (sin Next.js ni Prisma), casos de uso sobre puertos y adaptadores de Prisma, Clerk, PDF y WhatsApp.",
+          en: "Layered Clean Architecture: pure billing domain using integer cents (zero Next.js or Prisma coupling), port-based use cases, and Prisma, Clerk, PDF, and WhatsApp adapters.",
+        },
+        {
+          es: "Crons diarios protegidos con CRON_SECRET para generación idempotente de cobros mensuales y reset de la demo, más aislamiento estricto por propietario en cada query y mutación.",
+          en: "Daily crons protected by CRON_SECRET for idempotent monthly charge generation and demo resets, plus strict per-landlord tenant scoping on every query and mutation.",
+        },
+        {
+          es: "UI bilingüe (ES/EN) con Atomic Design y Storybook, validación con Zod en cada Server Action y suite E2E con Playwright contra base de datos aislada en GitHub Actions.",
+          en: "Bilingual (ES/EN) UI built with Atomic Design and Storybook, Zod validation on every Server Action, and Playwright E2E tests against an isolated test DB in GitHub Actions.",
+        },
+      ],
+      metrics: [
+        { value: "55 + 13", label: { es: "tests unitarios y E2E en CI", en: "unit & E2E tests in CI" } },
+        { value: "PEN / USD", label: { es: "contabilidad en céntimos enteros", en: "integer-cents accounting" } },
+        { value: "1 clic", label: { es: "demo con reset diario", en: "one-click daily-reset demo" } },
+      ],
+      tradeoffs: [
+        {
+          es: "Usar Decimal(12,2) en Postgres y céntimos enteros en dominio evita errores de redondeo de punto flotante a cambio de mapeo explícito en la capa de infraestructura.",
+          en: "Storing Decimal(12,2) in Postgres and computing in integer cents prevents floating-point drift at the cost of explicit adapter mapping.",
+        },
+      ],
+    },
   },
   {
     name: "Bernie Wallet",
@@ -244,6 +318,41 @@ export const featuredProjects: Project[] = [
     stack: ["Next.js 16", "React 19", "Supabase", "Gmail API", "MCP", "Recharts"],
     demo: "https://bernie-wallet.vercel.app",
     year: 2026,
+    caseStudy: {
+      problem: {
+        es: "Registrar cada gasto manualmente hace que la mayoría abandone las apps de finanzas personales, pero compartir credenciales bancarias con agregadores genera fricción y riesgo de seguridad.",
+        en: "Manual expense entry causes most users to abandon finance apps, while sharing banking passwords with third-party aggregators introduces major security risk.",
+      },
+      architecture: [
+        {
+          es: "Parser programático por plantillas (BCP, Yape, Interbank) sin costo de LLM, sincronización incremental por cursor con backoff exponencial y circuit breaker ante caídas de Gmail API.",
+          en: "Deterministic template parser (BCP, Yape, Interbank) with zero LLM cost, cursor-based incremental sync, exponential backoff, and a circuit breaker for Gmail API outages.",
+        },
+        {
+          es: "Servidor MCP remoto de 50 herramientas respaldado por funciones Postgres security definer con tokens personales hasheados y escrituras en dos pasos (preview + confirmación forzada en servidor).",
+          en: "50-tool remote MCP server backed by security definer Postgres functions, hashed personal tokens, and server-enforced two-step preview/confirm writes.",
+        },
+        {
+          es: "Defensa en profundidad: OAuth 2.1 propio + OpenAPI 3.1, refresh tokens cifrados con AES-256-GCM, Row Level Security en cada tabla y respaldos nocturnos cifrados con AES-256-CBC.",
+          en: "Defense in depth: built-in OAuth 2.1 provider + OpenAPI 3.1, AES-256-GCM encrypted refresh tokens, Row Level Security on every table, and AES-256-CBC encrypted nightly backups.",
+        },
+      ],
+      metrics: [
+        { value: "99", label: { es: "tests de RLS y aislamiento (PGlite)", en: "RLS & isolation tests (PGlite)" } },
+        { value: "50", label: { es: "herramientas MCP remotas", en: "remote MCP tools" } },
+        { value: "$0", label: { es: "costo de parsing por correo", en: "per-email parsing cost" } },
+      ],
+      tradeoffs: [
+        {
+          es: "El código permanece privado al ser un producto personal activo con integraciones bancarias reales; la demo anónima aislada por RLS permite probar toda la experiencia en vivo.",
+          en: "The source stays private as an active personal product with real bank parsers; an RLS-isolated anonymous demo lets visitors inspect the full product live.",
+        },
+        {
+          es: "Elegir parsing determinístico sobre LLMs da costo cero y latencia predecible, a cambio de mantener plantillas explícitas por banco.",
+          en: "Choosing deterministic regex parsing over LLMs yields zero marginal cost and predictable latency in exchange for maintaining bank-specific templates.",
+        },
+      ],
+    },
   },
   {
     name: "Casorio Club",
@@ -260,6 +369,37 @@ export const featuredProjects: Project[] = [
     demo: "https://casorio-club.vercel.app",
     repo: "https://github.com/bryan-delacruz/casorio-club",
     year: 2026,
+    caseStudy: {
+      problem: {
+        es: "Planificar un matrimonio civil implica trámites con plazos dependientes, compras y pagos compartidos entre dos personas que suelen dispersarse entre chats, notas y Excel.",
+        en: "Planning a civil wedding combines deadline-sensitive paperwork, tasks, and shared expenses between partners that typically scatter across chats, notes, and spreadsheets.",
+      },
+      architecture: [
+        {
+          es: "Multi-tenancy basado en Clerk Organizations: cada boda es una organización con permisos en Clerk y aislamiento por índice compuesto sobre boda_id en Neon Postgres con Drizzle ORM.",
+          en: "Multi-tenancy powered by Clerk Organizations: each wedding is an isolated org backed by composite boda_id indexes in Neon Postgres via Drizzle ORM.",
+        },
+        {
+          es: "Modelo unificado de acciones (tiempo, costo o ambos en numeric(12,2)) con proyección de retrasos por cadena de dependencias y detección segura de ciclos.",
+          en: "Unified action model (time, cost, or both in numeric(12,2)) with dependency-chain delay projection and cycle-safe timeline calculation.",
+        },
+        {
+          es: "Tablero drag-and-drop accesible con dnd-kit (con flujo completo por teclado y táctil) y demo de un clic que regenera datos relativos a la fecha actual sin crons externos.",
+          en: "Accessible dnd-kit drag-and-drop board (with full keyboard/touch fallback) and a self-healing one-click demo that refreshes relative dates without external cron jobs.",
+        },
+      ],
+      metrics: [
+        { value: "227", label: { es: "tests unitarios en CI", en: "unit tests in CI" } },
+        { value: "100%", label: { es: "aislamiento por Clerk Org", en: "Clerk Org tenant isolation" } },
+        { value: "0 crons", label: { es: "demo auto-regenerable", en: "self-resetting live demo" } },
+      ],
+      tradeoffs: [
+        {
+          es: "Regenerar la demo bajo demanda al entrar (si tiene más de 12 h) elimina secretos y crons adicionales, aceptando ~1 s extra solo en la primera visita del día.",
+          en: "Regenerating demo data on entry when older than 12 hours eliminates cron secrets and scheduling infrastructure, trading ~1s latency only on the first visit of the day.",
+        },
+      ],
+    },
   },
 ];
 

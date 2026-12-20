@@ -217,6 +217,53 @@ export type Project = {
 
 export const featuredProjects: Project[] = [
   {
+    name: "Bernie Wallet",
+    image: "/projects/bernie-wallet.webp",
+    tagline: { es: "Tus gastos se anotan solos", en: "Your expenses log themselves" },
+    description: {
+      es: "Lee los correos de tu banco con acceso de solo lectura a Gmail, reconoce cada consumo y lo organiza por categoría. Incluye un servidor MCP remoto de 50 herramientas para gestionar los gastos desde Claude, con OAuth y PKCE y escritura en dos pasos. Tokens cifrados con AES-256-GCM, Row Level Security en Postgres y demo con un clic.",
+      en: "Reads your bank's emails through read-only Gmail access, recognizes each purchase and organizes it by category. Includes a 50-tool remote MCP server to manage expenses from Claude, with OAuth and PKCE and two-step writes. AES-256-GCM encrypted tokens, Postgres Row Level Security and a one-click demo.",
+    },
+    stack: ["Next.js 16", "React 19", "Supabase", "Gmail API", "MCP", "Recharts"],
+    demo: "https://bernie-wallet.vercel.app",
+    year: 2026,
+    caseStudy: {
+      problem: {
+        es: "Registrar cada gasto manualmente hace que la mayoría abandone las apps de finanzas personales, pero compartir credenciales bancarias con agregadores genera fricción y riesgo de seguridad.",
+        en: "Manual expense entry causes most users to abandon finance apps, while sharing banking passwords with third-party aggregators introduces major security risk.",
+      },
+      architecture: [
+        {
+          es: "Parser programático por plantillas (BCP, Yape, Interbank) sin costo de LLM, sincronización incremental por cursor con backoff exponencial y circuit breaker ante caídas de Gmail API.",
+          en: "Deterministic template parser (BCP, Yape, Interbank) with zero LLM cost, cursor-based incremental sync, exponential backoff, and a circuit breaker for Gmail API outages.",
+        },
+        {
+          es: "Servidor MCP remoto de 50 herramientas respaldado por funciones Postgres security definer con tokens personales hasheados y escrituras en dos pasos (preview + confirmación forzada en servidor).",
+          en: "50-tool remote MCP server backed by security definer Postgres functions, hashed personal tokens, and server-enforced two-step preview/confirm writes.",
+        },
+        {
+          es: "Defensa en profundidad: OAuth 2.1 propio + OpenAPI 3.1, refresh tokens cifrados con AES-256-GCM, Row Level Security en cada tabla y respaldos nocturnos cifrados con AES-256-CBC.",
+          en: "Defense in depth: built-in OAuth 2.1 provider + OpenAPI 3.1, AES-256-GCM encrypted refresh tokens, Row Level Security on every table, and AES-256-CBC encrypted nightly backups.",
+        },
+      ],
+      metrics: [
+        { value: "99", label: { es: "tests de RLS y aislamiento (PGlite)", en: "RLS & isolation tests (PGlite)" } },
+        { value: "50", label: { es: "herramientas MCP remotas", en: "remote MCP tools" } },
+        { value: "$0", label: { es: "costo de parsing por correo", en: "per-email parsing cost" } },
+      ],
+      tradeoffs: [
+        {
+          es: "El código permanece privado al ser un producto personal activo con integraciones bancarias reales; la demo anónima aislada por RLS permite probar toda la experiencia en vivo.",
+          en: "The source stays private as an active personal product with real bank parsers; an RLS-isolated anonymous demo lets visitors inspect the full product live.",
+        },
+        {
+          es: "Elegir parsing determinístico sobre LLMs da costo cero y latencia predecible, a cambio de mantener plantillas explícitas por banco.",
+          en: "Choosing deterministic regex parsing over LLMs yields zero marginal cost and predictable latency in exchange for maintaining bank-specific templates.",
+        },
+      ],
+    },
+  },
+  {
     name: "Nubbix Desk",
     image: "/projects/nubbix-desk.webp",
     tagline: { es: "Mesa de ayuda multi-agente con LLMs", en: "Multi-agent help desk with LLMs" },
@@ -303,53 +350,6 @@ export const featuredProjects: Project[] = [
         {
           es: "Usar Decimal(12,2) en Postgres y céntimos enteros en dominio evita errores de redondeo de punto flotante a cambio de mapeo explícito en la capa de infraestructura.",
           en: "Storing Decimal(12,2) in Postgres and computing in integer cents prevents floating-point drift at the cost of explicit adapter mapping.",
-        },
-      ],
-    },
-  },
-  {
-    name: "Bernie Wallet",
-    image: "/projects/bernie-wallet.webp",
-    tagline: { es: "Tus gastos se anotan solos", en: "Your expenses log themselves" },
-    description: {
-      es: "Lee los correos de tu banco con acceso de solo lectura a Gmail, reconoce cada consumo y lo organiza por categoría. Incluye un servidor MCP remoto de 50 herramientas para gestionar los gastos desde Claude, con OAuth y PKCE y escritura en dos pasos. Tokens cifrados con AES-256-GCM, Row Level Security en Postgres y demo con un clic.",
-      en: "Reads your bank's emails through read-only Gmail access, recognizes each purchase and organizes it by category. Includes a 50-tool remote MCP server to manage expenses from Claude, with OAuth and PKCE and two-step writes. AES-256-GCM encrypted tokens, Postgres Row Level Security and a one-click demo.",
-    },
-    stack: ["Next.js 16", "React 19", "Supabase", "Gmail API", "MCP", "Recharts"],
-    demo: "https://bernie-wallet.vercel.app",
-    year: 2026,
-    caseStudy: {
-      problem: {
-        es: "Registrar cada gasto manualmente hace que la mayoría abandone las apps de finanzas personales, pero compartir credenciales bancarias con agregadores genera fricción y riesgo de seguridad.",
-        en: "Manual expense entry causes most users to abandon finance apps, while sharing banking passwords with third-party aggregators introduces major security risk.",
-      },
-      architecture: [
-        {
-          es: "Parser programático por plantillas (BCP, Yape, Interbank) sin costo de LLM, sincronización incremental por cursor con backoff exponencial y circuit breaker ante caídas de Gmail API.",
-          en: "Deterministic template parser (BCP, Yape, Interbank) with zero LLM cost, cursor-based incremental sync, exponential backoff, and a circuit breaker for Gmail API outages.",
-        },
-        {
-          es: "Servidor MCP remoto de 50 herramientas respaldado por funciones Postgres security definer con tokens personales hasheados y escrituras en dos pasos (preview + confirmación forzada en servidor).",
-          en: "50-tool remote MCP server backed by security definer Postgres functions, hashed personal tokens, and server-enforced two-step preview/confirm writes.",
-        },
-        {
-          es: "Defensa en profundidad: OAuth 2.1 propio + OpenAPI 3.1, refresh tokens cifrados con AES-256-GCM, Row Level Security en cada tabla y respaldos nocturnos cifrados con AES-256-CBC.",
-          en: "Defense in depth: built-in OAuth 2.1 provider + OpenAPI 3.1, AES-256-GCM encrypted refresh tokens, Row Level Security on every table, and AES-256-CBC encrypted nightly backups.",
-        },
-      ],
-      metrics: [
-        { value: "99", label: { es: "tests de RLS y aislamiento (PGlite)", en: "RLS & isolation tests (PGlite)" } },
-        { value: "50", label: { es: "herramientas MCP remotas", en: "remote MCP tools" } },
-        { value: "$0", label: { es: "costo de parsing por correo", en: "per-email parsing cost" } },
-      ],
-      tradeoffs: [
-        {
-          es: "El código permanece privado al ser un producto personal activo con integraciones bancarias reales; la demo anónima aislada por RLS permite probar toda la experiencia en vivo.",
-          en: "The source stays private as an active personal product with real bank parsers; an RLS-isolated anonymous demo lets visitors inspect the full product live.",
-        },
-        {
-          es: "Elegir parsing determinístico sobre LLMs da costo cero y latencia predecible, a cambio de mantener plantillas explícitas por banco.",
-          en: "Choosing deterministic regex parsing over LLMs yields zero marginal cost and predictable latency in exchange for maintaining bank-specific templates.",
         },
       ],
     },

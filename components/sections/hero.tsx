@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { CvRequestModal } from "@/components/cv-request-modal";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { profile } from "@/lib/content";
 import { ui, type Locale } from "@/lib/i18n";
@@ -40,11 +41,12 @@ export function Hero({ lang }: { lang: Locale }) {
               ))}
             </p>
 
-            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
               <a href="#contact" className={cn(buttonPrimary, "group/cta h-12 px-6 text-sm")}>
                 {t.ctaContact}
                 <ArrowRight className="size-4 transition-transform duration-300 group-hover/cta:translate-x-0.5 motion-reduce:transition-none" />
               </a>
+              <CvRequestModal lang={lang} t={t.cvRequest} label={t.ctaCv} />
               <a
                 href="#projects"
                 className="inline-flex min-h-11 items-center text-sm font-medium underline decoration-foreground/30 underline-offset-[6px] transition-colors hover:text-brand hover:decoration-brand"

@@ -1,4 +1,5 @@
 import { Lock } from "lucide-react";
+import { ProjectCaseStudy } from "@/components/project-case-study";
 import { Section } from "@/components/ui/section";
 import { Tags } from "@/components/ui/tags";
 import { TextLink } from "@/components/ui/text-link";
@@ -96,7 +97,15 @@ function ProjectCard({
           {project.description[lang]}
         </p>
         <Tags items={project.stack} className="mt-6" />
-        <div className="mt-7 flex items-center gap-6 font-mono text-xs">
+        <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs">
+          <ProjectCaseStudy
+            project={project}
+            lang={lang}
+            t={t.caseStudy}
+            demoLabel={t.demo}
+            codeLabel={t.code}
+            privateCodeLabel={t.privateCode}
+          />
           {project.demo && <TextLink href={project.demo}>{t.demo}</TextLink>}
           {project.repo ? (
             <TextLink href={project.repo}>{t.code}</TextLink>

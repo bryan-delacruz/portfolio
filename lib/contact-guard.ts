@@ -39,6 +39,9 @@ export function checkFormToken(token: string): TokenCheck {
  */
 const PER_IP = { max: 3, windowMs: 10 * 60 * 1000 };
 const GLOBAL = { max: 30, windowMs: 24 * 60 * 60 * 1000 };
+const CV_PER_IP = { max: 2, windowMs: 10 * 60 * 1000 };
+const CV_PER_RECIPIENT = { max: 1, windowMs: 24 * 60 * 60 * 1000 };
+const CV_GLOBAL = { max: 30, windowMs: 24 * 60 * 60 * 1000 };
 const hits = new Map<string, number[]>();
 
 function take(key: string, { max, windowMs }: { max: number; windowMs: number }, now: number) {
@@ -56,4 +59,15 @@ export function allowSend(ip: string) {
   const now = Date.now();
   // Si la IP ya pasó su límite no consume cupo global.
   return take(`ip:${ip}`, PER_IP, now) && take("global", GLOBAL, now);
+}
+
+export function allowCvRequest(ip: string, recipientEmail: string) {
+  const now = Date.now();
+  const normalized = recipientEmail.trim().toLowerCase();
+  // Frena tanto abuso por IP como envío repetido al mismo correo de un tercero.
+  return (
+    take(`cv:ip:${ip}`, CV_PER_IP, now) &&
+    take(`cv:to:${normalized}`, CV_PER_RECIPIENT, now) &&
+    take("cv:global", CV_GLOBAL, now)
+  );
 }

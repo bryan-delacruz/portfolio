@@ -85,11 +85,11 @@ export const experience: Job[] = [
     },
     highlights: [
       {
-        es: "Desarrollo storefronts en VTEX FastStore (Next.js, React, TypeScript, GraphQL) para Timex Brasil y Mondaine, del starter base al lanzamiento: overrides de componentes, secciones para el Headless CMS, design tokens y API extensions con resolvers GraphQL.",
-        en: "Build VTEX FastStore storefronts (Next.js, React, TypeScript, GraphQL) for Timex Brazil and Mondaine, from starter to launch: component overrides, Headless CMS sections, design tokens and API extensions with GraphQL resolvers.",
+        es: "Desarrollo features de storefronts en VTEX FastStore (Next.js, React, TypeScript, GraphQL) para Timex Brasil y Mondaine durante su construcción inicial: overrides de componentes, secciones para el Headless CMS, design tokens y API extensions con resolvers GraphQL.",
+        en: "Build VTEX FastStore storefront features (Next.js, React, TypeScript, GraphQL) for Timex Brazil and Mondaine during their initial build: component overrides, Headless CMS sections, design tokens and API extensions with GraphQL resolvers.",
       },
       {
-        es: "Entregué features y mantenimiento en 27 storefronts B2C y B2B de más de 20 marcas: Reebok, ASICS, Carter's, Herman Miller, Victoria's Secret Beauty, Bath & Body Works, Coca-Cola y American Eagle.",
+        es: "Entregué features y mantenimiento en 27 storefronts B2C y B2B de al menos 20 marcas: Reebok, ASICS, Carter's, Herman Miller, Victoria's Secret Beauty, Bath & Body Works, Coca-Cola y American Eagle.",
         en: "Shipped features and maintenance on 27 B2C and B2B storefronts for 20+ brands: Reebok, ASICS, Carter's, Herman Miller, Victoria's Secret Beauty, Bath & Body Works, Coca-Cola and American Eagle.",
       },
       {
@@ -105,12 +105,12 @@ export const experience: Job[] = [
         en: "Built a Node.js backend service on VTEX IO for inventory lookup and Master Data forms, with origin validation and API key/token authentication.",
       },
       {
-        es: "Construí más de 30 custom apps en VTEX IO y FastStore en todo el stack: componentes React/TypeScript, apps del admin de VTEX, servicios Node.js, integraciones REST y GraphQL, Master Data y hooks nativos.",
-        en: "Built 30+ custom apps on VTEX IO and FastStore across the stack: React/TypeScript components, VTEX Admin apps, Node.js services, REST and GraphQL integrations, Master Data and native hooks.",
+        es: "Construí o extendí más de 30 custom apps en VTEX IO y FastStore en todo el stack: componentes React/TypeScript, apps del admin de VTEX, servicios Node.js, integraciones REST y GraphQL, Master Data y hooks nativos.",
+        en: "Built or extended 30+ custom apps on VTEX IO and FastStore across the stack: React/TypeScript components, VTEX Admin apps, Node.js services, REST and GraphQL integrations, Master Data and native hooks.",
       },
       {
-        es: "Desarrollé Mondo Sound desde cero para Argentina, Chile y México, con la mayor parte de la responsabilidad técnica y una arquitectura adaptada a cada mercado.",
-        en: "Built Mondo Sound from scratch for Argentina, Chile and Mexico, owning most of the technical work and adapting the architecture to each market.",
+        es: "Construí la personalización del checkout, el header y el footer de Mondo Sound (Argentina, Chile y México) como parte del equipo, codesarrollé su página de producto y creé una app full stack de etiquetas de producto (panel de administración y backend en Node.js).",
+        en: "Built the checkout customization, header, and footer for Mondo Sound (Argentina, Chile, and Mexico) as part of the team, co-developed its product page, and created a full-stack product tags app (admin panel and Node.js backend).",
       },
       {
         es: "Desarrollé features y fixes en Coppel Argentina (storefront React casi 100% custom) y escribí sus pruebas E2E de PLP con Playwright en desktop y mobile.",
@@ -121,8 +121,8 @@ export const experience: Job[] = [
         en: "Delegated by the Tech Lead, I integrate and ship each sprint release: code review, branch consolidation, conflict resolution and production verification.",
       },
       {
-        es: "Desarrollo con agentic engineering: adapto el flujo de trabajo al alcance y el riesgo de cada ticket y orquesto agentes de IA de la especificación a los tests y el code review, con revisión humana. Reduzco el tiempo de desarrollo en al menos 50%.",
-        en: "Work with agentic engineering: I adapt the workflow to each ticket's scope and risk and orchestrate AI agents from spec to tests and code review, with human review. This cuts development time by at least 50%.",
+        es: "Desarrollo con agentic engineering: adapto el flujo de trabajo al alcance y el riesgo de cada ticket y orquesto agentes de IA de la especificación a los tests y el code review, con revisión humana. Reduzco el tiempo de desarrollo cerca de 50% en tareas grandes.",
+        en: "Work with agentic engineering: I adapt the workflow to each ticket's scope and risk and orchestrate AI agents from spec to tests and code review, with human review. This cuts development time by about 50% on larger tasks.",
       },
     ],
     stack: ["Next.js", "React", "TypeScript", "GraphQL", "Node.js", "VTEX IO", "FastStore", "Playwright"],
@@ -139,8 +139,8 @@ export const experience: Job[] = [
     },
     highlights: [
       {
-        es: "Construí una app interna en React para decodificar mensajes ISO 8583. El tiempo de investigación de incidencias bajó de 5 minutos a 1.",
-        en: "Built an internal React app to decode ISO 8583 messages. Incident investigation time dropped from 5 minutes to 1.",
+        es: "Construí una app interna en React para decodificar mensajes ISO 8583. Mi tiempo de decodificación por incidencia bajó de unos 5 minutos a 1.",
+        en: "Built an internal React app to decode ISO 8583 messages. My message-decoding time per incident dropped from about 5 minutes to 1.",
       },
       {
         es: "Desarrollé un dashboard de transacciones por hora, tipo de tarjeta y dispositivo POS, con visibilidad que TI no tenía.",
@@ -268,8 +268,8 @@ export const featuredProjects: Project[] = [
     image: "/projects/nubbix-desk.webp",
     tagline: { es: "Mesa de ayuda multi-agente con LLMs", en: "Multi-agent help desk with LLMs" },
     description: {
-      es: "Un orquestador en LangGraph rutea cada consulta a agentes especialistas de HR, IT y Finance que responden con RAG y gestionan tickets en un servidor MCP propio, con aprobación humana, guardrails (30/30 ataques mitigados) y trazas en Langfuse. 100% de routing en 37 casos de evaluación (frente a 78.4% de un agente único) y 107 tests offline.",
-      en: "A LangGraph orchestrator routes each request to HR, IT and Finance specialist agents that answer with RAG and manage tickets through a custom MCP server, with human approval, guardrails (30/30 attacks mitigated) and Langfuse tracing. 100% routing accuracy on 37 eval cases (versus 78.4% for a single agent) and 107 offline tests.",
+      es: "Un orquestador en LangGraph rutea cada consulta a agentes especialistas de HR, IT y Finance que responden con RAG y gestionan tickets en un servidor MCP propio, con aprobación humana y trazas en Langfuse. 100% de routing en 111 corridas de evaluación (37 casos × 3), frente a 85.6% de un agente único, y 128 tests offline.",
+      en: "A LangGraph orchestrator routes each request to HR, IT and Finance specialist agents that answer with RAG and manage tickets through a custom MCP server, with human approval and Langfuse tracing. 100% routing accuracy across 111 eval runs (37 cases × 3), versus 85.6% for a single agent, and 128 offline tests.",
     },
     stack: ["Python", "LangGraph", "MCP", "RAG", "Langfuse", "Pydantic"],
     repo: "https://github.com/bryan-delacruz/nubbix-desk",
@@ -294,14 +294,14 @@ export const featuredProjects: Project[] = [
         },
       ],
       metrics: [
-        { value: "100%", label: { es: "routing y éxito (37 evals)", en: "routing & success (37 evals)" } },
-        { value: "107", label: { es: "tests offline en CI (82% cov)", en: "offline CI tests (82% cov)" } },
-        { value: "$0.00029", label: { es: "costo promedio por consulta", en: "avg. cost per query" } },
+        { value: "100%", label: { es: "routing (111 corridas; 99.1% de éxito)", en: "routing (111 runs; 99.1% success)" } },
+        { value: "128", label: { es: "tests offline en CI (85% cov)", en: "offline CI tests (85% cov)" } },
+        { value: "$0.00030", label: { es: "costo promedio por consulta", en: "avg. cost per query" } },
       ],
       tradeoffs: [
         {
-          es: "El grafo cuesta ~1.7x más que un agente único ($0.00029 vs. $0.00017), pero sube +24 puntos de éxito y garantiza trazabilidad y aprobación auditable.",
-          en: "The graph costs ~1.7x more than a single agent ($0.00029 vs. $0.00017), in exchange for +24 percentage points in end-to-end success and auditable approval boundaries.",
+          es: "El grafo cuesta ~1.8x más que un agente único ($0.00030 vs. $0.00016), pero sube +17 puntos de éxito y garantiza trazabilidad y aprobación auditable.",
+          en: "The graph costs ~1.8x more than a single agent ($0.00030 vs. $0.00016), in exchange for +17 percentage points in end-to-end success and auditable approval boundaries.",
         },
         {
           es: "Usa InMemorySaver para sesiones CLI/eval; en producción con aprobaciones largas se reemplazaría por un checkpointer persistente en Postgres.",
@@ -315,8 +315,8 @@ export const featuredProjects: Project[] = [
     image: "/projects/rentea.webp",
     tagline: { es: "Gestión de alquileres para propietarios", en: "Rental management for landlords" },
     description: {
-      es: "Contratos, cobros mensuales automáticos, pagos parciales, recibos PDF y recordatorios por WhatsApp, en español e inglés. Login con Clerk con datos aislados por propietario, 55 tests unitarios y 13 E2E con Playwright en CI. Demo con un clic.",
-      en: "Leases, automatic monthly charges, partial payments, PDF receipts and WhatsApp reminders, in English and Spanish. Clerk sign-in with data isolated per landlord, 55 unit tests and 13 Playwright E2E tests in CI. One-click demo.",
+      es: "Contratos, cobros mensuales automáticos, pagos parciales, recibos PDF y recordatorios por WhatsApp, en español e inglés. Login con Clerk con datos aislados por propietario, 65 tests unitarios y 13 E2E con Playwright en CI. Demo con un clic.",
+      en: "Leases, automatic monthly charges, partial payments, PDF receipts and WhatsApp reminders, in English and Spanish. Clerk sign-in with data isolated per landlord, 65 unit tests and 13 Playwright E2E tests in CI. One-click demo.",
     },
     stack: ["Next.js 16", "TypeScript", "Clerk", "Prisma", "Neon Postgres", "Zod", "Playwright", "Vitest"],
     demo: "https://rentea-saas.vercel.app",
@@ -342,7 +342,7 @@ export const featuredProjects: Project[] = [
         },
       ],
       metrics: [
-        { value: "55 + 13", label: { es: "tests unitarios y E2E en CI", en: "unit & E2E tests in CI" } },
+        { value: "65 + 13", label: { es: "tests unitarios y E2E en CI", en: "unit & E2E tests in CI" } },
         { value: "PEN / USD", label: { es: "contabilidad en céntimos enteros", en: "integer-cents accounting" } },
         { value: "1 clic", label: { es: "demo con reset diario", en: "one-click daily-reset demo" } },
       ],
